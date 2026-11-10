@@ -3,7 +3,7 @@
 ML4Science project, CS-433 Machine Learning, EPFL, autumn 2026. Hosted by the STIP lab.
 
 Which traded goods embed or enable AI? The project classifies product codes of the EU Combined
-Nomenclature (CN8), and possibly of other fine-grained classifications, by whether the goods embed or
+Nomenclature (CN8) and of other fine-grained classifications by whether the goods embed or
 enable AI. It looks at how stable that classification is across language models, prompts and
 embeddings, and applies it to public trade data. New categories beyond AI / not AI are welcome.
 
