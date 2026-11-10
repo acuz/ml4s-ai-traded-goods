@@ -1,0 +1,14 @@
+28419085	01/01/2007	31/12/2025	Salts of oxometallic or peroxometallic acids (excl. chromates, dichromates, peroxochromates, manganites, manganates, permanganates, molybdates, tungstates "wolframamtes", zincates and vanadates)
+28429080	01/01/2007	31/12/2025	Salts of inorganic acids or peroxoacids (excl. of oxometallic or peroxometallic acids, double or complex silicates [incl. aluminosilicates whether or not chemically defined], salts, double salts or complex salts of selenium or tellurium acids, azides and inorganic or organic compounds of mercury)
+29093038	01/01/1997	31/12/2025	Brominated derivatives of aromatic ethers (excl. pentabromodiphenyl ether, 1,2,4,5-tetrabromo-3,6-bis"pentabromophenoxy"benzene and 1,2-bis"2,4,6-tribromophenoxy"ethane for the manufacture of acrylonitrile-butadiene-styrene [ABS])
+29159070	01/01/2012	31/12/2025	Saturated acyclic monocarboxylic acids, their anhydrides, halides, peroxides and peroxyacids; their halogenated, sulphonated, nitrated or nitrosated derivatives (excl. formic acid and acetic acid, mono-, di- or trichloroacetic acids, propionic acid, butanoic and pentanoic acids, palmitic, stearic and lauric acids and their salts and esters, and acetic anhydride)
+38011000	01/01/1988	31/12/2025	Artificial graphite (excl. retort graphite, retort carbon and goods of artificial graphite, incl. refractory materials based on artificial graphite)
+38180010	01/01/1988	31/12/2025	Silicon doped for use in electronics, in the form of discs, wafers, cylinders, rods or similar forms, whether or not polished or with a uniform epitaxial coating (excl. elements that have been further processed, e.g. by selective diffusion)
+73082000	01/01/1988	31/12/2025	Towers and lattice masts, of iron or steel
+84109000	01/01/2010	31/12/2025	Parts of hydraulic turbines and water wheels incl. regulators
+84129080	01/01/2006	31/12/2025	Parts of non-electrical engines and motors, n.e.s.
+85013300	01/01/2022	31/12/2025	DC motors and DC generators of an output > 75 kW but <= 375 kW
+85044085	01/01/2023	31/12/2025	Inverters having power handling capacity <= 7,5 kVA
+85044086	01/01/2023	31/12/2025	Inverters having power handling capacity > 7,5 kVA2025
+85079030	01/01/2006	31/12/2025	Separators for electric accumulators (excl. separators of vulcanised rubber other than hard rubber or of textiles)
+85439000	01/01/2022	31/12/2025	Parts of electrical machines and apparatus, having individual functions, n.e.s. in chapter 85

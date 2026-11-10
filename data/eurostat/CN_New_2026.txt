@@ -1,0 +1,27 @@
+28419040	01/01/2026	31/12/2500	Lithium nickel manganese cobalt oxides
+28419070	01/01/2026	31/12/2500	Salts of oxometallic or peroxometallic acids (excl. chromates, dichromates, peroxochromates, manganites, manganates, permanganates, molybdates, tungstates "wolframates", zincates, vanadates and lithium nickel manganese cobalt oxides)
+28429020	01/01/2026	31/12/2500	Lithium iron phosphate
+28429070	01/01/2026	31/12/2500	Salts of inorganic acids or peroxoacids, n.e.s.
+29093037	01/01/2026	31/12/2500	Decabromodiphenyl ether
+29093039	01/01/2026	31/12/2500	Brominated derivatives of aromatic ethers (excl. pentabromodiphenyl ether, decabromodiphenyl ether, 1,2,4,5-tetrabromo-3,6-bis"pentabromophenoxy"benzene and 1,2-bis"2,4,6-tribromophenoxy"ethane for the manufacture of acrylonitrile-butadiene-styrene [ABS])
+29159015	01/01/2026	31/12/2500	Perfluorooctanoic acids and their salts
+29159090	01/01/2026	31/12/2500	Saturated acyclic monocarboxylic acids, their anhydrides, halides, peroxides and peroxyacids; their halogenated, sulphonated, nitrated or nitrosated derivatives (excl. formic acid and acetic acid, mono-, di- or trichloroacetic acids, propionic acid, butanoic and pentanoic acids, palmitic, stearic and lauric acids and their salts and esters, acetic anhydride, and perfluorooctanoic acids and their salts)
+38011010	01/01/2026	31/12/2500	Artificial graphite powders containing <=0,05 % of ash by weight
+38011090	01/01/2026	31/12/2500	Artificial graphite (excl. retort graphite, retort carbon, goods of artificial graphite, incl. refractory materials based on artificial graphite, and powders containing <=0,05 % of ash by weight)
+38180011	01/01/2026	31/12/2500	Doped silicon wafers of a thickness <=200μm, rectangular, whether or not with cut or rounded corners "photovoltaic wafers"
+38180019	01/01/2026	31/12/2500	Silicon doped for use in electronics, in the form of discs, wafers, cylinders, rods or similar forms, whether or not polished or with a uniform epitaxial coating (excl. elements that have been further processed, e.g. by selective diffusion, and "photovoltaic" rectangular wafers of a thickness <=200μm)
+73082010	01/01/2026	31/12/2500	Tubular wind turbine steel towers and tower-sections
+73082090	01/01/2026	31/12/2500	Towers and lattice masts, of iron or steel (excl. tubular wind turbine steel towers and tower-sections)
+84109010	01/01/2026	31/12/2500	Rotors of hydraulic turbines and water wheels
+84109020	01/01/2026	31/12/2500	Stators of hydraulic turbines and water wheels
+84109090	01/01/2026	31/12/2500	Parts of hydraulic turbines and water wheels incl. regulators (excl. rotors and stators)
+84129060	01/01/2026	31/12/2500	Wind turbine blades
+84129070	01/01/2026	31/12/2500	Parts of non-electrical engines and motors, n.e.s.
+85013310	01/01/2026	31/12/2500	Hydrogen fuel cell DC generators of an output > 75 kW but <= 375 kW
+85013390	01/01/2026	31/12/2500	DC motors and DC generators of an output > 75 kW but <= 375 kW (excl. photovoltaic and hydrogen fuel cell generators)
+85044084	01/01/2026	31/12/2500	Inverters with maximum power point tracking functionality
+85044087	01/01/2026	31/12/2500	Inverters without maximum power point tracking functionality
+85079031	01/01/2026	31/12/2500	Separators for electric accumulators, of plastic film of a thickness <=40 μm
+85079039	01/01/2026	31/12/2500	Separators for electric accumulators (excl. separators of vulcanised rubber other than hard rubber or of textiles, and separators of plastic film of a thickness <=40 μm)
+85439010	01/01/2026	31/12/2500	Assemblies of stacked galvanic cells for water electrolysis machines for the production of hydrogen or oxygen
+85439090	01/01/2026	31/12/2500	Parts of electrical machines and apparatus, having individual functions, n.e.s. in chapter 85

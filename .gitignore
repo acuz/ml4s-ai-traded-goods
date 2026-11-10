@@ -1,0 +1,35 @@
+# Large or raw data stays out of git (bulk trade files live in the shared data folder)
+data/raw/
+data/large/
+*.7z
+*.zip
+*.gz
+*.dat
+*.parquet
+*.feather
+*.h5
+*.pkl
+
+# API keys and local settings
+.env
+*.key
+secrets*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Models and caches
+models/
+.cache/
+wandb/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+1	01/01/1988	31/12/2500	Normal
+2	01/01/2010	31/12/2500	Inward processing
+3	01/01/1988	31/12/2500	Outward processing
+5	01/01/1988	31/12/2009	Inward processing (suspension)
+6	01/01/1988	31/12/2009	Inward processing (drawback)
+7	01/01/1995	31/12/2009	Economic processing arrangements for textiles
+9	01/01/2010	31/12/2500	Not recorded from customs declarations

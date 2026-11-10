@@ -1,0 +1,5 @@
+I	Intra-EU Trade (excluding partner GB from February 2020)
+E	Extra-EU Trade (excluding partner GB whatever the reference period)
+L	Trade with partner XI (United Kingdom (Northern Ireland)) from January 2021
+M	Trade with partner XU (United Kingdom excluding Northern Ireland) from January 2021
+
