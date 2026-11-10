@@ -1,8 +1,8 @@
 # Data sources
 
 What is in this folder, where it comes from, and what to watch out for. Files were downloaded on
-1 Nov 2026 (Waugh) and 9 Nov 2026 (Eurostat). Large files are not in git; they are in the shared data
-folder (link to be confirmed).
+1 Nov 2026 (Waugh) and 9 Nov 2026 (Eurostat). Large files are not in git; they are in the
+[shared data folder](https://alumnisssup-my.sharepoint.com/:f:/g/personal/angelo_cuzzola_santannapisa_it/IgDshrALD8WXSrAqrbUxrzv1Ae9r0-d6hxhwUbsLkM_e8u8?e=2dITY9).
 
 | Source | In this repo | Licence |
 |---|---|---|
