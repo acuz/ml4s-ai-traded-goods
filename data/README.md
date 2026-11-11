@@ -1,7 +1,7 @@
 # Data sources
 
 What is in this folder, where it comes from, and what to watch out for. Files were downloaded on
-1 Nov 2026 (Waugh) and 9 Nov 2026 (Eurostat). Large files are not in git; they are in the
+1 Nov 2026 (Waugh), 9 Nov 2026 (Eurostat) and 10 Nov 2026 (other descriptions). Large files are not in git; they are in the
 [shared data folder](https://alumnisssup-my.sharepoint.com/:f:/g/personal/angelo_cuzzola_santannapisa_it/IgDshrALD8WXSrAqrbUxrzv1Ae9r0-d6hxhwUbsLkM_e8u8?e=2dITY9).
 
 | Source | In this repo | Licence |
@@ -10,7 +10,8 @@ What is in this folder, where it comes from, and what to watch out for. Files we
 | [2. EU Combined Nomenclature (CN8) codes and descriptions](#2-eu-combined-nomenclature-cn8) | `eurostat/` | Eurostat reuse policy (free, cite the source) |
 | [3. Eurostat Comext bulk trade data](#3-eurostat-comext-bulk-trade-data) | no, shared folder | Eurostat reuse policy |
 | [4. US Census international trade API](#4-us-census-international-trade-api) | no, download yourself | Public domain (CC0) |
-| [5. Other sources, not checked in detail](#5-other-sources-not-checked-in-detail) | no | see each |
+| [5. Product descriptions for other classifications](#5-product-descriptions-for-other-classifications) | `descriptions/` | see the table in section 5 |
+| [6. Other sources, not checked in detail](#6-other-sources-not-checked-in-detail) | no | see each |
 
 ---
 
@@ -192,7 +193,50 @@ Census Bureau."
 
 ---
 
-## 5. Other sources, not checked in detail
+## 5. Product descriptions for other classifications
+
+**What.** Code lists with descriptions for classifications that also have public trade flows at the
+same level of detail, so a classifier trained or tested on one can be applied to the flows of another.
+Downloaded 10 Nov 2026 and converted to UTF-8 CSV; nothing else was changed.
+
+| File | Codes | Language | Matching trade flows | Source | Licence |
+|---|---|---|---|---|---|
+| `descriptions/us_hts_2026-11.csv` | US imports, HTS 10 digits (all levels, with indent) | EN | US Census API (section 4) | USITC, hts.usitc.gov | US government work, public domain (to be confirmed) |
+| `descriptions/us_scheduleb_2026.csv` | US exports, Schedule B 10 digits | EN, upper case, abbreviated | US Census API | Census Bureau | US government work, public domain (to be confirmed) |
+| `descriptions/eu_taric10_2025-06-30.csv` | EU TARIC 10 digits, valid on 30 Jun 2025 (all levels) | EN | Spain (AEAT), extra-EU imports at 10 digits; not shared yet | UK Trade Tariff API, Northern Ireland tariff (= EU tariff) | Open Government Licence v3 (to be confirmed) |
+| `descriptions/uk_cn8_hmrc_2026-08.csv` | UK 8-digit codes, Aug 2026 | EN | HMRC, uktradeinfo.com | HMRC commodity master (SMKA12) | Open Government Licence v3 |
+| `descriptions/ca_hs10_statcan_2026-09.csv` | Canada imports, HS 10 digits, with validity dates since 1988 | EN + FR | Statistics Canada CIMT | StatCan, inside the CIMT import files | Statistics Canada Open Licence (to be confirmed) |
+| `descriptions/ch_tn8_2025_en.csv` | Switzerland 8 digits, codes used in 2025 | EN | Swiss customs (BAZG) open data | Taken from the 2025 rows of the BAZG import file | opendata.swiss: free use, commercial use only with permission |
+| `descriptions/br_ncm_pt_2026-11.csv` | Brazil NCM, all levels | PT | Comex Stat API | Siscomex NCM table | open government data (to be confirmed) |
+| `descriptions/br_ncm8_en_comexstat_2025.csv` | Brazil NCM 8 digits used in 2025 | EN, abbreviated | Comex Stat API | Comex Stat API | open government data (to be confirmed) |
+
+**Coverage.** For each source we checked the codes that appear in recent flows against the list:
+
+| Flows checked | Codes | With a description |
+|---|---|---|
+| EU Comext 2025 (CN8, against `eurostat/CN.txt`) | 9,776 | 100% |
+| Spain Jan 2025 extra-EU imports (TARIC 10) | 8,752 | 99.4% (99.8% of value) |
+| UK Aug 2026 exports (8 digits) | 7,716 | 99.7% (the rest are chapter-99 special codes) |
+| Canada 2025 imports (HS10) | 10,540 | 100% |
+| Switzerland 2025 imports (8 digits) | 6,915 | 100% |
+| Brazil 2025 imports / exports (NCM8) | 8,759 / 8,007 | 99.9% / 99.7% |
+
+US flows were not checked (the API needs a key).
+
+**Quirks.**
+- Many leaf lines only make sense with their parents ("Other", "- Horses:"). Build the full path from
+  `indent` (US, EU) or from the code prefixes (Brazil). The Swiss and UK texts are self-contained.
+- EU TARIC descriptions use `|` for a line break (e.g. `10|kg`). `suffix` 80 marks a real code line;
+  other suffixes are grouping lines.
+- Canadian descriptions are cut at about 80 characters and heavily abbreviated. A code can have several rows
+  with different validity periods; pick the one valid in your month.
+- Swiss and UK codes match the EU CN8 codes only in part: all share HS6, but the national digits differ.
+- US import (HTS) and export (Schedule B) codes are different systems below HS6.
+- The Swiss flow file has a few rows with unbalanced quotes; a strict CSV reader drops them.
+
+---
+
+## 6. Other sources, not checked in detail
 
 Listed for completeness. Their access and licences have not been verified for redistribution, so
 nothing from them is in the repo.
