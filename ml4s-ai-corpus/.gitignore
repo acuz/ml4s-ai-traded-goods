@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.DS_Store
+# model weights and checkpoints are too large for git; the small result files in models/ are kept
+models/*/
+models/*.log

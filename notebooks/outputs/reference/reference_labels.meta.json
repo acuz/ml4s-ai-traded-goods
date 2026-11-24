@@ -1,0 +1,64 @@
+{
+ "created": "2026-11-24T11:44:52",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "codebook": "codebook_v1.md",
+ "codebook_sha": "8849a7da26cc",
+ "valid_on": "2026-01-01",
+ "seed": 2026,
+ "strata": {
+  "A_ai_headings": 150,
+  "B_ch84_85_90_other": 150,
+  "C_materials": 50,
+  "D_rest": 150
+ },
+ "ai_headings": [
+  "8415",
+  "8418",
+  "8471",
+  "8473",
+  "8479",
+  "8486",
+  "8501",
+  "8502",
+  "8504",
+  "8507",
+  "8517",
+  "8523",
+  "8525",
+  "8528",
+  "8534",
+  "8535",
+  "8536",
+  "8537",
+  "8541",
+  "8542",
+  "8543",
+  "8544",
+  "9027",
+  "9030",
+  "9031"
+ ],
+ "material_chapters": [
+  "26",
+  "28",
+  "37",
+  "38",
+  "74",
+  "75",
+  "76",
+  "81"
+ ],
+ "topup_pools": [],
+ "batches": [
+  {
+   "id": "msgbatch_01Tfg9MAqS9Wd2z4khrTdLPa",
+   "note": "main sample",
+   "created": "2026-11-24T03:30:15"
+  }
+ ],
+ "n_codes": 500,
+ "n_labelled": 500,
+ "total_cost_usd": 1.28,
+ "anthropic_sdk": "2.13.0"
+}

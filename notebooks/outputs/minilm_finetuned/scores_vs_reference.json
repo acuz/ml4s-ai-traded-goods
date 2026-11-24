@@ -1,0 +1,64 @@
+{
+ "time": "2026-11-24T12:55:01",
+ "method": "MiniLM (fine-tuned) + logistic regression",
+ "n_codes": 500,
+ "n_flagged": 0,
+ "weighted_exact_label": 0.943790462575309,
+ "scores": {
+  "exact label": {
+   "score": 0.818,
+   "ci low": 0.7565,
+   "ci high": 0.8804
+  },
+  "category macro F1": {
+   "score": 0.5542,
+   "ci low": 0.4,
+   "ci high": 0.6262
+  },
+  "level kappa (quadratic)": {
+   "score": 0.5355,
+   "ci low": 0.3582,
+   "ci high": 0.6725
+  },
+  "core-AI F1": {
+   "score": 0.3333,
+   "ci low": 0.0,
+   "ci high": 0.6667
+  }
+ },
+ "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+ "start_model": "sentence-transformers/all-MiniLM-L6-v2",
+ "max_tokens": 256,
+ "input_text": "cn8 + description + parent headings",
+ "fine_tuning": {
+  "recipe": "SetFit-style pairs, CosineSimilarityLoss, inside each fold",
+  "pair_targets": "1 same label, 0.5 same category, 0 otherwise",
+  "n_pairs": 10000,
+  "epochs": 1,
+  "batch_size": 32,
+  "learning_rate": 2e-05,
+  "warmup_ratio": 0.1,
+  "seeds": "SEED + fold"
+ },
+ "heads": "logistic regression x2 (category, level), class_weight=balanced, best valid pair",
+ "n_folds": 5,
+ "inner_folds": 3,
+ "C_grid": [
+  0.1,
+  1,
+  10,
+  100
+ ],
+ "folds": "StratifiedGroupKFold by HS4, stratified by label",
+ "seed": 0,
+ "device": "mps",
+ "reference_file": "outputs/reference/reference_labels.csv",
+ "reference_sha": "5bacfcb279b7",
+ "versions": {
+  "torch": "2.15.0",
+  "sentence_transformers": "6.3.0",
+  "transformers": "5.9.0",
+  "sklearn": "1.9.1",
+  "python": "3.11.7"
+ }
+}

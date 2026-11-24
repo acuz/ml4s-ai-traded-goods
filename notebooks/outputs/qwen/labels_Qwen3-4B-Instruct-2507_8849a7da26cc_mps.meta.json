@@ -1,0 +1,24 @@
+{
+ "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+ "model_commit": "main",
+ "dtype": "torch.bfloat16",
+ "device": "mps",
+ "torch": "2.14.1",
+ "transformers": "5.20.2",
+ "python": "3.10.11",
+ "codebook": "codebook_v1.md",
+ "codebook_sha": "8849a7da26cc",
+ "valid_on": "2026-01-01",
+ "prefix_cache": true,
+ "batch_size": 1,
+ "seed": 0,
+ "generation": {
+  "do_sample": false,
+  "num_beams": 1,
+  "max_new_tokens": 512,
+  "temperature": null,
+  "top_p": null,
+  "top_k": null
+ },
+ "started": "2026-11-24T04:08:45"
+}
