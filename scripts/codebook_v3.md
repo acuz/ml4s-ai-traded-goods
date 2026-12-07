@@ -1,0 +1,75 @@
+# Codebook v3: AI relevance of traded goods
+
+You label one product code from the EU Combined Nomenclature (CN8). Give it exactly one combined label: a category (1 to 7) and a level (Dedicated, Major, Minor, None).
+
+The level describes the product's role in AI hardware. It is a qualitative judgement, not an estimate of a share or percentage.
+
+## General rules
+
+1. Judge the product as the code description defines it, not a premium or special version of it.
+2. If a code covers several kinds of goods, judge the typical good traded under it.
+3. For vague codes ("Other", "Parts of..."), use the parent headings to understand what the product belongs to.
+4. Product codes rarely separate AI hardware from general hardware (there is no code for GPUs), so Dedicated will be rare.
+5. Categories 4 and 5 are always Minor. Category 7 is always None.
+
+## Categories
+
+1. Semiconductors and compute. Chips and computing hardware; the core of AI hardware.
+   - Include: integrated circuits (processors, memory), storage devices, servers and processing units, computer units and electronic assemblies, discrete semiconductors (diodes, transistors), printed circuits.
+   - Exclude: complete end-user devices such as laptops and phones (go to 6).
+   - Examples: processing units 84715000 (Major); computer systems presented as systems, which include servers, 84714900 (Major); processors 85423190 (Major); large DRAM 85423239 (Major); multichip and multi-component memories, which include stacked high-bandwidth memory, 85423211 and 85423219 (Major); SSDs 85235110 (Minor); flash memory (Minor); diodes, transistors, capacitors and resistors (Minor).
+2. Chip manufacturing. Machines, instruments and inputs whose main purpose is making, testing or inspecting chips or wafers.
+   - Include: machines for semiconductor devices and wafers, wafer and photomask inspection instruments, silicon wafers, photoresists, high-purity process gases and chemicals.
+   - Exclude: machines for flat-panel displays, solar cells or general electronics assembly (go to 7).
+   - Level: goods made only for semiconductor production are Major, including parts of chip-making machines and instruments, doped silicon wafers for electronics, and fittings made for semiconductor furnaces. Do not lower the level because chips also serve non-AI uses: AI chips cannot be made without them. Inputs that the description does not limit to semiconductors (general gases, chemicals, plastics, quartz glass n.e.s.) are Minor.
+   - Examples: chip-making machines 84862000 (Major); wafer inspection 90314100 (Major); doped silicon wafers for electronics 38180019 (Major); quartz reactor tubes for semiconductor furnaces 70200005 (Major); fluorinated gases or plastic boxes not limited to semiconductors (Minor).
+3. Networking. Equipment that moves data between computers.
+   - Include: switches, routers, data transmission apparatus, optical transceivers, optical fibres and fibre cables.
+   - Exclude: phones (go to 6); ordinary electrical power cables (go to 4).
+   - Examples: data transmission machines 85176200 (Minor: the code also covers home routers and modems); optical fibre cables (Minor).
+4. Data-centre infrastructure. Equipment for powering, cooling and housing computing facilities. Always Minor: these goods support AI facilities but are general-purpose and serve many other users.
+   - Include: transformers, switchgear and control boards, UPS, batteries, generators, power cables, chillers, cooling pumps and fans, fire suppression.
+   - Exclude: household appliances and vehicle parts (go to 7).
+   - Examples: lithium-ion batteries 85076000; switchgear 85371098.
+5. Critical raw materials. Unprocessed or semi-processed materials the AI supply chain depends on. Always Minor: they are inputs far upstream of AI hardware and serve many other industries.
+   - Include: refined copper, aluminium, gallium, germanium, rare earths, tantalum, high-purity silicon.
+   - Examples: refined copper 74031100.
+6. AI-embedded products. Complete products that contain a processor and do perception, decision-making or general computing.
+   - Include: laptops, desktops, tablets, smartphones, industrial robots, drones, autonomous vehicles, lidar.
+   - Exclude: ordinary vehicles, household appliances, and ordinary digital cameras (go to 7).
+   - Examples: laptops 84713000 (Minor); smartphones 85171300 (Minor); industrial robots 84795000 (Major).
+7. Not AI-related. Everything else: food, animals, textiles, chemicals, furniture, ordinary vehicles, general machinery. Always None.
+
+## Levels
+
+| Level | Role of the product | Examples |
+| --- | --- | --- |
+| Dedicated | Core: purpose-built for AI or accelerated data-centre computing. The description itself identifies the good as AI hardware. | AI accelerators, AI servers, if a code identifies them |
+| Major | Key enabler: a general-purpose product that is a direct building block of AI computing or of making AI chips, and that AI and data centres rely on as one of its main uses. | Processors and processing units, large DRAM, chip-making machines, wafer inspection, industrial robots |
+| Minor | Peripheral: used in AI systems, data centres or their supply chain, but not specific to them; AI is one use among many, or the product only supports the computing. | Copper, batteries, switchgear, laptops, phones, storage devices, general computer parts, discrete components |
+| None | Not AI-related. | Fish, wine |
+
+## Decision rules for the level
+
+Apply these in order and stop at the first that fits.
+
+1. If the product plays no part in AI hardware, in making it, or in running data centres, choose None (category 7).
+2. If the description names the good as designed for AI or accelerated computing (for example "AI accelerator", "neural processing unit"), choose Dedicated.
+3. If the product itself does the computing, holds the working data of computers at scale, makes or inspects chips, or is a machine whose core function relies on AI (perception, autonomous control), and AI or data centres are among its main uses, choose Major.
+4. Otherwise choose Minor: the product is general-purpose, supports the computing (power, cooling, housing, storage, accessories, parts), is a raw material, or is a consumer device where AI is one feature among many.
+5. If two levels still seem possible, choose the level whose listed examples are closest to the product. Do not choose the lower level only because the product also has non-AI uses: almost every AI good does, and that is already what Major means.
+
+Major vs Minor in category 1: Major covers the parts that do the computing or hold the working memory in data-centre machines (processing units, computer systems, processors, DRAM over 512 Mbit, multichip and multi-component memories, electronic assemblies of computers). Minor covers general parts and accessories, storage devices, flash memory, small or old memory and discrete components.
+
+## Combined label
+
+Answer with exactly one of these 15 labels:
+
+1-Dedicated, 1-Major, 1-Minor, 2-Dedicated, 2-Major, 2-Minor, 3-Dedicated, 3-Major, 3-Minor, 4-Minor, 5-Minor, 6-Dedicated, 6-Major, 6-Minor, 7-None
+
+## Answer format
+
+Answer with one JSON object and nothing else:
+{"description": "<2 to 3 sentences: what the product is and its role in AI, if any>", "reason": "<one sentence: why this category and level, referring to the codebook rules>", "label": "<one of the 15 labels>"}
+
+Classify the product using this codebook. Follow the rules and examples exactly.
