@@ -7,6 +7,7 @@ import torch
 import sklearn
 import sentence_transformers
 import json
+import pickle
 from helper import load_code
 from helper import VALID_ON
 from helper import set_seed
@@ -19,7 +20,7 @@ from helper import make_folds
 from helper import out_of_fold
 from helper import score_oof
 from helper import fit_heads
-from helper import predict_codes
+from helper import label_all
 
 
 def parse_args():
@@ -49,13 +50,16 @@ def parse_args():
 def main():
     args = parse_args()
     set_seed(args.seed)
+    name = args.model.split("/")[-1]
+    tag = f"{name}_tok{args.max_tokens or 'default'}_seed{args.seed}_{args.ref_dir.name}"
     args.out.mkdir(parents=True, exist_ok=True)
-    out_dir = args.out / args.model.split("/")[-1]
+    out_dir = args.out / tag
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # data part
     codes = load_code(args.cn_file, VALID_ON )
-    ref = load_references(args.ref_dir/ "reference_labels.csv", codes )
+    ref, sha = load_references(args.ref_dir/ "reference_labels.csv", codes )
+  
     reference, fold_table = make_folds(ref, args.n_folds, args.seed)
 
     print(fold_table.to_string())
@@ -78,19 +82,29 @@ def main():
 
     if args.mode == "predict":
         heads= fit_heads(X_ref, reference)
+        method = f"{name} + logistic regression"
+        print(f"final heads on {len(reference)} codes: C category {heads['category'].C}, "
+      f"C level {heads['level'].C}")
         if args.code: 
             wanted = codes[codes.cn8.isin(args.code)]
             missing = set(args.code) - set(wanted.cn8)
             if missing:
                 print("not found in the CN8 list:", sorted(missing))
             X_want = X_all[row_of[wanted.cn8].values]
-            output = predict_codes(heads=heads, X= X_want, codes = wanted )
+            output = label_all(heads=heads, X= X_want, codes = wanted , ref= reference, method=method, ref_sha=sha)
             print(output[["cn8", "label", "confidence", "p_core"]].round(3).to_string(index=False))
             print(wanted[["cn8", "text"]])
         else:# no code given: need to label everything
-            out = predict_codes(heads, X_all, codes)
+            out = label_all(heads, X_all, codes, reference, method, sha)
             out.to_csv(out_dir / "labels_all_codes.csv", index=False, float_format="%.4f")
+            with open(out_dir / "heads.pkl", "wb") as f:
+                pickle.dump(heads, f)
+            print(f"{len(out):,} codes labelled")
             print(out.label.value_counts().to_string())
+            print("\nhighest p_core:")
+            print(out.nlargest(15, "p_core")[["cn8", "description", "label", "confidence", "p_core"]].round(3).to_string(index=False))
+            print("\nrandom 5-Minor codes:")
+            print(out[out.label == "5-Minor"].sample(20, random_state=0) [["cn8", "description", "confidence"]].to_string(index=False))
     elif args.mode == "evaluate":
         oof, chosen = out_of_fold(X_ref, reference, args.n_folds)
         ev, scores = score_oof(reference, oof)
@@ -99,6 +113,8 @@ def main():
         scores.to_csv(out_dir / "scores.csv")
         chosen.to_csv(out_dir / "chosen_C.csv")
         fold_table.to_csv(out_dir / "fold_table.csv")  
+
+
     
   
     (out_dir / "run.json").write_text(json.dumps({

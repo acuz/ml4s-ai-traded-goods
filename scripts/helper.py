@@ -142,7 +142,7 @@ def load_references(reference_file, codes)-> pd.DataFrame:
 
     counts = ref.label.value_counts().reindex(VALID_LABELS).fillna(0).astype(int)
     print(counts.to_string())
-    return ref
+    return ref, REF_SHA
 
 # Cross-validation folds, grouped by HS4 heading
 def make_folds(ref, n_folds, seed):
@@ -247,10 +247,12 @@ def score_oof(ref: pd.DataFrame, oof: pd.DataFrame)-> pd.DataFrame:
     return ev, bootstrap(ev)
 
 
-def predict_codes(heads: dict, X: np.ndarray, codes: pd.DataFrame) -> pd.DataFrame:
-    # heads: trained on all reference codes; X: embeddings of `codes`, same row order
-    pred = combine(*head_probs(heads, X))
+def label_all(heads, X, codes, ref, method, ref_sha):
+    assert len(X) == len(codes), f"{len(X)} embeddings but {len(codes)} codes"
+    pred = combine(*head_probs(heads, X)).drop(columns=["head_category", "head_level"])
     pred.index = codes.index
-    out = codes[["cn8", "description"]].join(pred)
-    out["core_ai"] = out.level.isin(["Dedicated", "Major"])
-    return out
+    labels = codes[["cn8", "description", "parents", "hs4"]].join(pred)
+    labels["core_ai"] = labels.level.isin(["Dedicated", "Major"])
+    labels["in_reference_sample"] = labels.cn8.isin(ref.cn8)
+    labels["method"], labels["reference_sha"] = method, ref_sha
+    return labels
