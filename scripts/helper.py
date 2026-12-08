@@ -130,6 +130,8 @@ def load_references(reference_file, codes)-> pd.DataFrame:
     assert reference_file.exists(), f"{reference_file} does not exist"
     # keep_default_na=False: otherwise pandas reads the level "None" as a missing value
     ref_all = pd.read_csv(reference_file, dtype={"cn8": str, "hs4": str}, keep_default_na=False, na_values=[""])
+    ref_all["cn8"] =ref_all["cn8"].str.zfill(8)
+    ref_all["hs4"] = ref_all["cn8"].str[:4] 
     REF_SHA = hashlib.sha256(reference_file.read_bytes()).hexdigest()[:12]
     assert set(ref_all.level.dropna()) <= set(LEVELS), f"unexpected levels: {set(ref_all.level.dropna()) - set(LEVELS)}"
 
@@ -242,7 +244,7 @@ def bootstrap(df: pd.DataFrame, n: int = N_BOOT, seed: int = SEED) -> pd.DataFra
 
 
 def score_oof(ref: pd.DataFrame, oof: pd.DataFrame)-> pd.DataFrame:
-    ev = ref[["cn8", "description", "parents", "hs4", "fold", "weight", "label", "category", "level", "reason"]].join(
+    ev = ref[["cn8", "description",  "hs4", "fold", "weight", "label", "category", "level", "reason"]].join(
     oof[["label", "category", "level", "confidence", "p_core"]].add_prefix("q_"))
     return ev, bootstrap(ev)
 

@@ -27,6 +27,8 @@ def parse_args():
     ROOT = Path(__file__).resolve().parent.parent
     p = argparse.ArgumentParser(description="Embedding classifier for AI-goods labels")
     p.add_argument("--ref-dir", type=Path, default=ROOT / "notebooks" / "outputs" / "reference")
+    p.add_argument("--ref-file", type =Path,  default=ROOT / "notebooks" / "outputs" / "reference" / "reference_labels.csv",
+               help="full path to the reference label file")
     p.add_argument("--out", type=Path, default=ROOT / "src" / "outputs" / "script_run")
     p.add_argument("--model", default="sentence-transformers/all-MiniLM-L6-v2",
                    help="Hugging Face name of the embedding model")
@@ -51,14 +53,14 @@ def main():
     args = parse_args()
     set_seed(args.seed)
     name = args.model.split("/")[-1]
-    tag = f"{name}_tok{args.max_tokens or 'default'}_seed{args.seed}_{args.ref_dir.name}"
+    tag = f"{name}_tok{args.max_tokens or 'default'}_seed{args.seed}_{args.ref_file.parent.name}"
     args.out.mkdir(parents=True, exist_ok=True)
     out_dir = args.out / tag
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # data part
     codes = load_code(args.cn_file, VALID_ON )
-    ref, sha = load_references(args.ref_dir/ "reference_labels.csv", codes )
+    ref, sha = load_references(args.ref_file, codes )
   
     reference, fold_table = make_folds(ref, args.n_folds, args.seed)
 
