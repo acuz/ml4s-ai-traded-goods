@@ -258,3 +258,27 @@ def label_all(heads, X, codes, ref, method, ref_sha):
     labels["in_reference_sample"] = labels.cn8.isin(ref.cn8)
     labels["method"], labels["reference_sha"] = method, ref_sha
     return labels
+
+
+
+
+
+def paired_diff(ev_a, ev_b, n=N_BOOT, seed=SEED):
+    # Positive difference = B better than A. The same HS4 headings are drawn for both models.
+    rng = np.random.default_rng(seed)
+    ga = {h: g for h, g in ev_a.groupby("hs4")}
+    gb = {h: g for h, g in ev_b.groupby("hs4" )}
+    heads = list(ga)
+    base = {k: score(ev_b)[k] - score(ev_a)[k] for k in score(ev_a)}
+    draws = [] 
+    for i in range(n):
+        pick = rng.choice(heads, size=len(heads))
+        sa = score(pd.concat([ga[h] for h in pick]))
+        sb = score(pd.concat([gb[h] for h in pick]))
+        draws.append({k: sb[k] - sa[k] for k in sa})
+    d = pd.DataFrame(draws)
+    out = pd.DataFrame({"difference": pd.Series(base),
+                        "confidence interval low": d.quantile(0.025), "confidence interval high": d.quantile(0.975)})
+    out["share of draws B > A"] = (d > 0).mean()
+    out["significant"] = (out["confidence interval low"] > 0) | (out["confidence interval high"] < 0) # not 0 diff incuded
+    return out

@@ -110,6 +110,7 @@ def main():
     elif args.mode == "evaluate":
         oof, chosen = out_of_fold(X_ref, reference, args.n_folds)
         ev, scores = score_oof(reference, oof)
+        ev.to_csv(out_dir / "oof_predictions.csv", index=False)
         print(scores.round(3).to_string())
         print("always '7-None':", round((ref.label =="7-None").mean(), 3))
         scores.to_csv(out_dir / "scores.csv")

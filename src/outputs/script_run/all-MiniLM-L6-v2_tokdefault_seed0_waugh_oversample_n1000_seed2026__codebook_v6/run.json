@@ -1,5 +1,5 @@
 {
- "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "model": "all-MiniLM-L6-v2",
  "max_tokens": 256,
  "dimension": 384,
  "seed": 0,
@@ -10,5 +10,5 @@
   "sklearn": "1.9.1",
   "torch": "2.15.0"
  },
- "date": "2026-12-08T20:24:31"
+ "date": "2026-12-09T10:25:56"
 }
