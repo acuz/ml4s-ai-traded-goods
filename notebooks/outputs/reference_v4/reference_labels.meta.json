@@ -1,0 +1,43 @@
+{
+ "created": "2026-12-04T12:47:12",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "codebook": "codebook_v4.md",
+ "codebook_sha": "42dc306fdfa0",
+ "valid_on": "2026-01-01",
+ "seed": 2026,
+ "strata": {
+  "W_waugh_flagged": 400,
+  "H_ch84_85_90_other": 300,
+  "R_rest": 300
+ },
+ "stratum_sizes": {
+  "R_rest": 7912,
+  "H_ch84_85_90_other": 1244,
+  "W_waugh_flagged": 637
+ },
+ "waugh_flag": [
+  "High"
+ ],
+ "waugh_files": [
+  "hs10_classification_final_v3.csv",
+  "hs10_classification_exports_final.csv"
+ ],
+ "n_waugh_flagged_hs6": 317,
+ "batches": [
+  {
+   "id": "msgbatch_01WG1iqcRx3gRKb3y891hr1i",
+   "note": "all 1,237 sample codes (main + waugh_rest), codebook v4",
+   "created": "2026-12-04T12:32:24"
+  }
+ ],
+ "sample_from": "outputs/reference_v2/sample.csv",
+ "rounds": {
+  "main": 1000,
+  "waugh_rest": 237
+ },
+ "n_codes": 1237,
+ "n_labelled": 1237,
+ "total_cost_usd": 3.44,
+ "anthropic_sdk": "2.15.0"
+}
