@@ -1,0 +1,17 @@
+{
+ "model": "models/minilm-ai-corpus",
+ "max_tokens": 256,
+ "dimension": 384,
+ "codes": 9793,
+ "valid_on": "2026-01-01",
+ "cn_file": "CN.txt",
+ "share_of_texts_cut": 0.0484,
+ "normalized": true,
+ "seconds": 19.1,
+ "device": "mps:0",
+ "versions": {
+  "sentence_transformers": "6.3.0",
+  "torch": "2.15.0"
+ },
+ "date": "2026-12-10T01:25:07"
+}

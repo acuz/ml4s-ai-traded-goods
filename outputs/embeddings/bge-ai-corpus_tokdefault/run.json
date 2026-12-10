@@ -1,0 +1,18 @@
+{
+ "model": "models/bge-ai-corpus",
+ "text": "full",
+ "max_tokens": 512,
+ "dimension": 768,
+ "codes": 9793,
+ "valid_on": "2026-01-01",
+ "cn_file": "CN.txt",
+ "share_of_texts_cut": 0.0009,
+ "normalized": true,
+ "seconds": 106.4,
+ "device": "mps:0",
+ "versions": {
+  "sentence_transformers": "6.3.0",
+  "torch": "2.15.0"
+ },
+ "date": "2026-12-10T04:06:53"
+}
