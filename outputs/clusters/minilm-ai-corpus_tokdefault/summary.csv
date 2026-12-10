@@ -1,0 +1,294 @@
+cluster,size,keywords,main_chapter,main_chapter_share,labelled,ai_labelled,core_labelled,waugh_high,ai_share,ai_region
+172,20,"integrated, circuits, memories, multi-component, multichip",85 Electrical machinery and equipment and parts thereof; sound ,1.0,16,16,6,19,1.0,True
+248,26,"kva, transformers, handling, dielectric, inductors",85 Electrical machinery and equipment and parts thereof; sound ,1.0,16,15,0,25,0.94,True
+218,17,"conductors, connectors, insulated, wiring, coaxial",85 Electrical machinery and equipment and parts thereof; sound ,0.94,12,11,0,16,0.92,True
+213,42,"bismuth, unwrought, powders, tantalum, ashes",81 Other base metals; cermets; articles thereof,1.0,11,10,0,12,0.91,True
+243,17,"photovoltaic, photosensitive, transistors, diodes, emitting",85 Electrical machinery and equipment and parts thereof; sound ,0.88,10,9,1,12,0.9,True
+135,47,"voltage, switches, breakers, current, control",85 Electrical machinery and equipment and parts thereof; sound ,1.0,27,24,0,41,0.89,True
+245,24,"interalloys, intermixtures, scandium, yttrium, purity",28 Inorganic chemicals; organic or inorganic compounds of preci,0.96,16,13,0,15,0.81,True
+253,49,"alloys, copper, nickel, brass, copper-zinc",74 Copper and articles thereof,0.59,15,12,0,15,0.8,True
+212,31,"ores, zirconium, concentrates, hafnium, thorium","26 Ores, slag and ash",0.77,4,3,0,1,0.75,True
+157,37,"aluminium, alloys, painted, varnished, stock",76 Aluminium and articles thereof,1.0,7,5,0,4,0.71,True
+236,19,"kva, generating, output, ignition, sets",85 Electrical machinery and equipment and parts thereof; sound ,1.0,10,7,0,12,0.7,True
+45,28,"conditioning, refrigerating, refrigerators, air, compression-type","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,14,7,0,9,0.5,True
+203,19,"fused, quartz, glass, range, kelvin",70 Glass and glassware,1.0,4,2,1,4,0.5,True
+18,21,"unmanned, flight, remote-controlled, carriage, take-off","88 Aircraft, spacecraft, and parts thereof",1.0,2,2,0,0,1.0,False
+237,28,"paints, enamels, varnishes, dispersed, lacquers",32 Tanning or dyeing extracts; tannins and their derivatives; d,0.93,2,1,0,0,0.5,False
+291,58,"units, data-processing, storage, calculating, machines","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,26,12,6,21,0.46,False
+142,47,"batteries, spent, cells, accumulators, cadmium",85 Electrical machinery and equipment and parts thereof; sound ,0.96,16,7,0,11,0.44,False
+150,33,"resistors, space-heating, heaters, heating, soil-heating",85 Electrical machinery and equipment and parts thereof; sound ,0.97,14,6,0,6,0.43,False
+205,45,"capacitors, cleaners, vacuum, self-contained, electrical",85 Electrical machinery and equipment and parts thereof; sound ,0.98,11,4,0,14,0.36,False
+199,22,"molybdenum, tungsten, cobalt, sintering, manganese",81 Other base metals; cermets; articles thereof,0.82,3,1,0,0,0.33,False
+46,20,"compressors, fans, towing, air, chassis","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,12,4,0,17,0.33,False
+179,44,"wire, fencing, insulated, electrically, cross-sectional",73 Articles of iron or steel,0.55,16,5,0,25,0.31,False
+24,40,"pumps, power-driven, lubricating, cooling, impeller","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,18,4,0,17,0.22,False
+6,23,"engines, rail, engine, traction, semi-diesel","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,10,2,0,12,0.2,False
+241,19,"packaging, foliage, plastics, cones, caps",39 Plastics and articles thereof,0.89,5,1,1,5,0.2,False
+262,26,"purifying, filtering, nuclear, reactors, generators","84 Nuclear reactors, boilers, machinery and mechanical applianc",0.96,12,2,0,5,0.17,False
+188,61,"hfc-, hydrocarbons, acyclic, iso, hfo-",29 Organic chemicals,0.92,13,2,0,12,0.15,False
+279,29,"instruments, plotters, astronomical, appliances, telescopes","90 Optical, photographic, cinematographic, measuring, checking,",1.0,13,2,0,2,0.15,False
+230,52,"turbines, boilers, hydraulic, steam, vapour","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,15,2,0,14,0.13,False
+249,26,"output, motors, multi-phase, generators, generating",85 Electrical machinery and equipment and parts thereof; sound ,1.0,15,2,0,23,0.13,False
+280,58,"apparatus, microscopes, sciences, veterinary, medical","90 Optical, photographic, cinematographic, measuring, checking,",1.0,24,3,2,11,0.12,False
+219,25,"lenses, spectacles, spectacle, optically, glasses","90 Optical, photographic, cinematographic, measuring, checking,",0.88,8,1,0,1,0.12,False
+244,201,"sodium, oxides, hydroxides, calcium, disodium",28 Inorganic chemicals; organic or inorganic compounds of preci,0.99,27,3,0,3,0.11,False
+222,27,"recording, cards, media, magnetic, sound",85 Electrical machinery and equipment and parts thereof; sound ,1.0,9,1,0,8,0.11,False
+191,41,"film, unexposed, sensitised, textiles, photographic",37 Photographic or cinematographic goods,1.0,10,1,0,0,0.1,False
+232,27,"printing, machinery, fed, offset, cylinders","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,10,1,1,0,0.1,False
+127,32,"iso, chemical, allied, composed, preparations",38 Miscellaneous chemical products,1.0,16,1,0,18,0.06,False
+144,149,"fish, fillets, frozen, pollack, surimi","03 Fish and crustaceans, molluscs and other aquatic invertebrat",1.0,25,0,0,0,0.0,False
+98,137,"fractions, crude, uses, fats, refined",15 Animal or vegetable fats and oils and their cleavage product,0.75,12,0,0,1,0.0,False
+66,86,"wine, pdo, vol, semi-sparkling, sparkling","22 Beverages, spirits and vinegar",0.98,18,0,0,0,0.0,False
+211,86,"acid, esters, salts, acids, anhydride",29 Organic chemicals,0.99,20,0,0,0,0.0,False
+104,83,"molluscs, shell, scallops, smoked, sea","03 Fish and crustaceans, molluscs and other aquatic invertebrat",0.63,16,0,0,0,0.0,False
+200,82,"merely, self-adhesive, surface-worked, similarly, non-cellular",39 Plastics and articles thereof,0.76,8,0,0,0,0.0,False
+141,79,"wax, coal, petroleum, paraffin, tars","27 Mineral fuels, mineral oils and products of their distillati",0.82,10,0,0,2,0.0,False
+259,78,"alcohol, glycol, ether, diol, sulphonated",29 Organic chemicals,1.0,15,0,0,3,0.0,False
+221,69,"television, receivers, apparatus, video, cathode",85 Electrical machinery and equipment and parts thereof; sound ,1.0,26,0,0,6,0.0,False
+41,64,"vehicles, transport, motor, persons, assembly","87 Vehicles other than railway or tramway rolling stock, and pa",1.0,12,0,0,0,0.0,False
+15,62,"footwear, uppers, soles, ankle, covering","64 Footwear, gaiters and the like; parts of such articles",0.95,7,0,0,0,0.0,False
+120,62,"gold, platinum, precious, diamonds, stones","71 Natural or cultured pearls, precious or semi-precious stones",0.94,4,0,0,0,0.0,False
+119,59,"gas, pipe, pipelines, casing, line",73 Articles of iron or steel,0.95,10,0,0,6,0.0,False
+229,58,"paper, cellulose, paperboard, webs, rolls","48 Paper and paperboard; articles of paper pulp, of paper or of",0.95,10,0,0,0,0.0,False
+277,56,"vegetables, spinach, chilled, onions, asparagus",07 Edible vegetables and certain roots and tubers,0.8,6,0,0,0,0.0,False
+50,55,"mackerel, minced, pieces, scomber, pre-fried","16 Preparations of meat, of fish or of crustaceans, molluscs or",0.76,8,0,0,0,0.0,False
+113,55,"seats, furniture, offices, wooden, medical","94 Furniture; bedding, mattresses, mattress supports, cushions ",1.0,8,0,0,4,0.0,False
+65,52,"spirits, holding, containers, rum, distilling","22 Beverages, spirits and vinegar",0.96,9,0,0,0,0.0,False
+79,51,"shell, shrimps, crangon, lobsters, steaming","03 Fish and crustaceans, molluscs and other aquatic invertebrat",0.9,8,0,0,0,0.0,False
+268,51,"primary, copolymer, forms, acrylate, poly",39 Plastics and articles thereof,1.0,5,0,0,0,0.0,False
+153,50,"hormones, medicaments, antibiotics, doses, measured",29 Organic chemicals,0.52,5,0,0,1,0.0,False
+43,49,"cocoa, chocolate, sucrose, confectionery, defatted",18 Cocoa and cocoa preparations,0.55,6,0,0,0,0.0,False
+29,47,"monofilament, maximum, decitex, diameter, filaments",54 Man-made filaments; strip and the like of man-made textile m,1.0,11,0,0,0,0.0,False
+59,47,"mammals, order, edible, meat, lions",02 Meat and edible meat offal,0.68,5,0,0,0,0.0,False
+78,46,"meat, sausages, liver, offal, dietetic","16 Preparations of meat, of fish or of crustaceans, molluscs or",0.74,6,0,0,0,0.0,False
+263,46,"mowers, grounds, parks, lawns, harvesters","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,12,0,0,0,0.0,False
+108,45,"cold-reduced, cold-rolled, plated, flat-rolled, non-alloy",72 Iron and steel,1.0,13,0,0,5,0.0,False
+130,45,"wool, carded, combed, hair, animal","51 Wool, fine or coarse animal hair; horsehair yarn and woven f",0.96,7,0,0,0,0.0,False
+285,44,"inn, innm, ring, hetero-atom, heterocyclic",29 Organic chemicals,1.0,5,0,0,0,0.0,False
+7,43,"cheese, grated, powdered, non-fatty, processing",04 Dairy produce; birds' eggs; natural honey; edible products o,1.0,2,0,0,0,0.0,False
+31,42,"vehicle, special, highly, off-highway, dumpers","87 Vehicles other than railway or tramway rolling stock, and pa",1.0,5,0,0,0,0.0,False
+204,42,"glass, absorbent, reflecting, layer, non-reflecting",70 Glass and glassware,1.0,5,0,0,0,0.0,False
+261,42,"meters, instruments, thermometers, checking, flow","90 Optical, photographic, cinematographic, measuring, checking,",1.0,22,0,0,20,0.0,False
+251,41,"oranges, fresh, citrus, december, plantains",08 Edible fruit and nuts; peel of citrus fruit or melons,1.0,2,0,0,0,0.0,False
+77,40,"cuts, swine, shoulders, hams, bellies",02 Meat and edible meat offal,0.9,9,0,0,0,0.0,False
+195,40,"cranes, hoists, lifting, conveyors, trucks","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,12,0,0,0,0.0,False
+67,39,"wine, wines, semi-sparkling, sparkling, produced","22 Beverages, spirits and vinegar",1.0,6,0,0,0,0.0,False
+28,38,"filament, yarn, textured, sewing, twist",54 Man-made filaments; strip and the like of man-made textile m,1.0,6,0,0,0,0.0,False
+53,38,"value, unfermented, brix, juice, apple","20 Preparations of vegetables, fruit, nuts or other parts of pl",1.0,5,0,0,0,0.0,False
+210,38,"interchangeable, tools, diamond, sintered, carbide","82 Tools, implements, cutlery, spoons and forks, of base metal;",1.0,3,0,0,0,0.0,False
+274,38,"sands, cement, calcium, clays, natural","25 Salt; sulphur; earths and stone; plastering materials, lime ",0.89,9,0,0,1,0.0,False
+52,37,"fructose, flavouring, lactose, colouring, cane",17 Sugars and sugar confectionery,0.86,3,0,0,0,0.0,False
+58,37,"breeding, pure-bred, slaughter, cattle, live",01 Live animals,1.0,2,0,0,0,0.0,False
+89,37,"cereal, grains, flaked, kibbled, unroasted",11 Products of the milling industry; malt; starches; inulin; wh,0.73,3,0,0,0,0.0,False
+254,37,"windows, frames, doors, thresholds, panels",44 Wood and articles of wood; wood charcoal,0.54,15,0,0,11,0.0,False
+92,36,"solely, mixed, principally, predominantly, flax",52 Cotton,0.97,1,0,0,0,0.0,False
+103,36,"twine, gimped, impregnated, sheathed, braided","56 Wadding, felt and nonwovens; special yarns; twine, cordage, ",0.94,5,0,0,0,0.0,False
+112,36,"shark, dogfish, lamna, porbeagle, prionace","03 Fish and crustaceans, molluscs and other aquatic invertebrat",1.0,5,0,0,0,0.0,False
+121,36,"bedspreads, interior, blankets, bed, furnishing",63 Other made-up textile articles; sets; worn clothing and worn,0.92,3,0,0,0,0.0,False
+134,36,"diagnostic, reagents, yeasts, laboratory, vaccines",30 Pharmaceutical products,0.61,8,0,0,0,0.0,False
+163,36,"fillets, salted, salmon, oncorhynchus, smoked","03 Fish and crustaceans, molluscs and other aquatic invertebrat",1.0,7,0,0,0,0.0,False
+266,36,"apricots, cherries, spirit, preserved, net","20 Preparations of vegetables, fruit, nuts or other parts of pl",0.94,5,0,0,0,0.0,False
+282,36,"presses, numerically, controlled, forging, shearing","84 Nuclear reactors, boilers, machinery and mechanical applianc",0.97,14,0,0,0,0.0,False
+57,35,"motorcycles, mopeds, cycles, bicycles, brakes","87 Vehicles other than railway or tramway rolling stock, and pa",1.0,6,0,0,0,0.0,False
+292,35,"weaving, machines, preparing, looms, card","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,13,0,0,0,0.0,False
+82,34,"flax, hemp, bast, jute, retted",53 Other vegetable textile fibres; paper yarn and woven fabrics,1.0,4,0,0,0,0.0,False
+99,34,"absolutes, concretes, terpeneless, terpenic, rosin","33 Essential oils and resinoids; perfumery, cosmetic or toilet ",0.68,1,0,0,0,0.0,False
+138,34,"bearings, roller, gears, ball, shafts","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,9,0,0,0,0.0,False
+159,34,"led, diode, lighting, light-emitting, sources","94 Furniture; bedding, mattresses, mattress supports, cushions ",0.94,11,0,0,3,0.0,False
+206,34,"furnaces, ovens, burners, furnace, induction",85 Electrical machinery and equipment and parts thereof; sound ,0.53,14,0,0,4,0.0,False
+250,34,"uncooked, currants, dates, avocados, loganberries",08 Edible fruit and nuts; peel of citrus fruit or melons,1.0,5,0,0,0,0.0,False
+265,34,"fruit, jams, marmalades, jellies, cashew","20 Preparations of vegetables, fruit, nuts or other parts of pl",1.0,3,0,0,0,0.0,False
+3,33,"packages, tablets, gross, fertilisers, ammonium",31 Fertilisers,1.0,6,0,0,0,0.0,False
+8,33,"movements, clocks, watch, watches, pocket-watches",91 Clocks and watches and parts thereof,1.0,2,0,0,1,0.0,False
+76,33,"tramway, railway, locomotives, vans, wagons","86 Railway or tramway locomotives, rolling stock and parts ther",0.88,5,0,0,0,0.0,False
+169,33,"screws, washers, nails, staples, spring",73 Articles of iron or steel,0.76,9,0,0,4,0.0,False
+174,33,"surface-active, soap, preparations, washing, polishes","34 Soap, organic surface-active agents, washing preparations, l",0.94,3,0,0,0,0.0,False
+202,33,"rubber, styrene-butadiene, latex, factice, natural",40 Rubber and articles thereof,0.82,9,0,0,0,0.0,False
+1,32,"yogurt, flavoured, cream, curdled, buttermilk",04 Dairy produce; birds' eggs; natural honey; edible products o,1.0,4,0,0,0,0.0,False
+30,32,"staple, polyester, twill, mixed, predominantly",55 Man-made staple fibres,1.0,3,0,0,0,0.0,False
+155,32,"biodiesel, bituminous, minerals, petroleum, undergoing","27 Mineral fuels, mineral oils and products of their distillati",0.94,22,0,0,30,0.0,False
+272,32,"salts, o-phenylenediamine, p-phenylenediamine, hydrochloride, m-phenylenediamine",29 Organic chemicals,1.0,2,0,0,0,0.0,False
+273,32,"slate, setts, curbstones, flagstones, granite","25 Salt; sulphur; earths and stone; plastering materials, lime ",0.59,6,0,0,3,0.0,False
+12,31,"musical, keyboard, instruments, organs, pianos",92 Musical instruments; parts and accessories of such articles,0.97,8,0,0,0,0.0,False
+38,31,"tobacco, nicotine, air-cured, intended, inhalation",24 Tobacco and manufactured tobacco substitutes,0.94,7,0,0,0,0.0,False
+60,31,"thunnus, tunas, preservation, bluefin, processing","03 Fish and crustaceans, molluscs and other aquatic invertebrat",1.0,5,0,0,0,0.0,False
+93,31,"twill, four-thread, three-thread, cross, cotton",52 Cotton,1.0,9,0,0,0,0.0,False
+152,31,"nuts, mixtures, tropical, cashew, fruits","20 Preparations of vegetables, fruit, nuts or other parts of pl",0.97,1,0,0,0,0.0,False
+168,31,"irregularly, wound, bars, rods, hot-rolled",72 Iron and steel,1.0,3,0,0,0,0.0,False
+20,30,"games, balls, golf, tennis, payment","95 Toys, games and sports requisites; parts and accessories the",1.0,5,0,0,0,0.0,False
+21,30,"toys, representing, model, kits, scale","95 Toys, games and sports requisites; parts and accessories the",0.97,5,0,0,0,0.0,False
+40,30,"staple, sewing, thread, yarn, sale",55 Man-made staple fibres,1.0,3,0,0,0,0.0,False
+84,30,"plain, cotton, weighing, woven, gauzes",52 Cotton,1.0,2,0,0,0,0.0,False
+101,30,"fungicides, iso, based, herbicides, goods",38 Miscellaneous chemical products,1.0,5,0,0,0,0.0,False
+207,30,"appliances, cooking, heaters, dryers, large","84 Nuclear reactors, boilers, machinery and mechanical applianc",0.63,8,0,0,8,0.0,False
+267,30,"vinyl, copolymers, acetate, primary, irregular",39 Plastics and articles thereof,1.0,3,0,0,0,0.0,False
+33,29,"cars, snow, station, racing, designed","87 Vehicles other than railway or tramway rolling stock, and pa",1.0,5,0,0,0,0.0,False
+73,29,"staple, artificial, woven, mixed, predominantly",55 Man-made staple fibres,1.0,3,0,0,0,0.0,False
+100,29,"plaiting, plaits, flat-woven, footware, bound","46 Manufactures of straw, of esparto or of other plaiting mater",0.79,6,0,0,0,0.0,False
+102,29,"pile, looped, elastomeric, badges, fabrics",60 Knitted or crocheted fabrics,0.83,6,0,0,0,0.0,False
+208,29,"eggs, feathers, yolks, egg, birds",04 Dairy produce; birds' eggs; natural honey; edible products o,0.86,4,0,0,0,0.0,False
+223,29,"lamps, halogen, discharge, tungsten, fluorescent",85 Electrical machinery and equipment and parts thereof; sound ,0.86,10,0,0,1,0.0,False
+39,28,"decitex, linear, sewing, density, thread",52 Cotton,1.0,4,0,0,0,0.0,False
+106,28,"sowing, seed, sorghum, hybrid, wheat",10 Cereals,1.0,3,0,0,0,0.0,False
+161,28,"valves, boiler, radiator, taps, cocks","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,13,0,0,3,0.0,False
+238,28,"dyes, colorant, produce, preparations, dye",32 Tanning or dyeing extracts; tannins and their derivatives; d,1.0,3,0,0,0,0.0,False
+271,28,"linen, dishcloths, floorcloths, bedlinen, cloths",63 Other made-up textile articles; sets; worn clothing and worn,0.96,6,0,0,0,0.0,False
+2,27,"rovings, closed, bonded, glass, tyre",70 Glass and glassware,0.78,7,0,0,5,0.0,False
+51,27,"ducks, domestic, livers, necks, plucked",02 Meat and edible meat offal,1.0,6,0,0,0,0.0,False
+83,27,"silk, scoured, eastern, habutai, pongee",50 Silk,0.89,9,0,0,0,0.0,False
+115,27,"goat, best, chines, carcases, half-carcases",02 Meat and edible meat offal,1.0,3,0,0,0,0.0,False
+137,27,"capsicum, crushed, genus, ground, pimenta","09 Coffee, tea, mate and spices",0.74,1,0,0,0,0.0,False
+143,27,"sapwood, squared, stains, preservatives, bark",44 Wood and articles of wood; wood charcoal,1.0,1,0,0,0,0.0,False
+173,27,"pulp, dissolving, grades, recovered, chemical",47 Pulp of wood or of other fibrous cellulosic material; recove,0.89,4,0,0,0,0.0,False
+197,27,"knives, blades, base, spoons, razors","82 Tools, implements, cutlery, spoons and forks, of base metal;",0.96,3,0,0,0,0.0,False
+198,27,"garments, babies, clothing, hats, accessories","61 Articles of apparel and clothing accessories, knitted or cro",0.52,4,0,0,0,0.0,False
+260,27,"asbestos, crocidolite, plaster, basis, fibre-cement","68 Articles of stone, plaster, cement, asbestos, mica or simila",0.93,7,0,0,4,0.0,False
+275,27,"chipped, end-jointed, peeled, sanded, sawn",44 Wood and articles of wood; wood charcoal,0.96,5,0,0,0,0.0,False
+276,27,"chipped, end-jointed, peeled, planed, sawn",44 Wood and articles of wood; wood charcoal,1.0,6,0,0,0,0.0,False
+13,26,"jackets, capes, cloaks, anoraks, overcoats","61 Articles of apparel and clothing accessories, knitted or cro",0.54,5,0,0,0,0.0,False
+19,26,"nonwovens, filaments, tow, note, specified","56 Wadding, felt and nonwovens; special yarns; twine, cordage, ",0.69,4,0,0,0,0.0,False
+42,26,"geese, domestic, bone, livers, cuts",02 Meat and edible meat offal,1.0,8,0,0,0,0.0,False
+118,26,"bends, elbows, cast, butt, flanges",73 Articles of iron or steel,0.92,3,0,0,1,0.0,False
+123,26,"whey, protein, nitrogen, granules, content",04 Dairy produce; birds' eggs; natural honey; edible products o,0.92,2,0,0,0,0.0,False
+148,26,"mercury, inorganic, compounds, organic, esters",29 Organic chemicals,0.96,8,0,0,0,0.0,False
+156,26,"curium-, uranium, compounds, polonium-, dispersions",28 Inorganic chemicals; organic or inorganic compounds of preci,1.0,4,0,0,0,0.0,False
+158,26,"chain, link, skid, chains, articulated",73 Articles of iron or steel,1.0,8,0,0,7,0.0,False
+178,26,"potatoes, meal, flour, tubers, manioc",07 Edible vegetables and certain roots and tubers,0.5,6,0,0,0,0.0,False
+180,26,"drinking, glasses, crystal, gathered, glassware",70 Glass and glassware,0.96,3,0,0,2,0.0,False
+183,26,"shelled, dried, shell, bitter, almonds",08 Edible fruit and nuts; peel of citrus fruit or melons,1.0,4,0,0,0,0.0,False
+192,26,"consists, chemi-mechanical, writing, graphic, total","48 Paper and paperboard; articles of paper pulp, of paper or of",0.85,3,0,0,0,0.0,False
+209,26,"shears, two-handed, base, wrenches, tools","82 Tools, implements, cutlery, spoons and forks, of base metal;",1.0,2,0,0,0,0.0,False
+288,26,"hard, grinding, machines, machining, finishing","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,10,0,0,0,0.0,False
+22,25,"cases, bags, surface, satchels, briefcases","42 Articles of leather; saddlery and harness; travel goods, han",1.0,3,0,0,0,0.0,False
+54,25,"juice, orange, value, brix, unfermented","20 Preparations of vegetables, fruit, nuts or other parts of pl",1.0,1,0,0,0,0.0,False
+87,25,"bib, brace, overalls, underpants, boys","62 Articles of apparel and clothing accessories, not knitted or",0.84,2,0,0,0,0.0,False
+129,25,"wigs, make-up, sprays, eyelashes, lotions","33 Essential oils and resinoids; perfumery, cosmetic or toilet ",0.56,3,0,0,0,0.0,False
+139,25,"moulds, moulding, carbons, injection, graphite","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,7,0,0,0,0.0,False
+160,25,"fibreboard, mdf, density, board, surface-covered",44 Wood and articles of wood; wood charcoal,1.0,3,0,0,0,0.0,False
+162,25,"welding, soldering, brazing, electrodes, arc",85 Electrical machinery and equipment and parts thereof; sound ,0.52,6,0,0,0,0.0,False
+257,25,"unfolded, papers, state, rolls, rectangular","48 Paper and paperboard; articles of paper pulp, of paper or of",1.0,3,0,0,0,0.0,False
+34,24,"turkeys, domesticus, species, necks, backs",02 Meat and edible meat offal,1.0,1,0,0,0,0.0,False
+47,24,"vessels, seagoing, sea-going, floating, tankers","89 Ships, boats and floating structures",1.0,3,0,0,0,0.0,False
+56,24,"cream, unsweetened, solid, milk, fat",04 Dairy produce; birds' eggs; natural honey; edible products o,1.0,3,0,0,0,0.0,False
+71,24,"shirts, vests, t-shirts, blouses, shirt-blouses","61 Articles of apparel and clothing accessories, knitted or cro",0.58,5,0,0,0,0.0,False
+72,24,"wind-jackets, blazers, jackets, occupational, boys","62 Articles of apparel and clothing accessories, not knitted or",0.67,1,0,0,0,0.0,False
+81,24,"liquefied, constructed, cans, containers, equipped",73 Articles of iron or steel,0.75,1,0,0,0,0.0,False
+86,24,"nightdresses, girdles, pyjamas, vests, slips","62 Articles of apparel and clothing accessories, not knitted or",0.54,4,0,0,0,0.0,False
+94,24,"bib, brace, overalls, breeches, panties","62 Articles of apparel and clothing accessories, not knitted or",0.83,1,0,0,0,0.0,False
+149,24,"bis, methylphosphonate, methylphosphonic, organo-phosphorous, methylene",29 Organic chemicals,1.0,4,0,0,0,0.0,False
+167,24,"wire, coils, plated, carbon, bars",72 Iron and steel,1.0,8,0,0,0,0.0,False
+193,24,"illustrated, advertising, plans, periodicals, maps","49 Printed books, newspapers, pictures and other products of th",0.88,5,0,0,0,0.0,False
+201,24,"rubber, vulcanised, hard, cellular, rubber-to-metal",40 Rubber and articles thereof,1.0,3,0,0,0,0.0,False
+224,24,"pig, scrap, pigs, waste, spiegeleisen",72 Iron and steel,1.0,4,0,0,0,0.0,False
+255,24,"ply, wood, inlaid, identifiable, plywood",44 Wood and articles of wood; wood charcoal,1.0,1,0,0,0,0.0,False
+278,24,"beans, shelled, vigna, skinned, peas",07 Edible vegetables and certain roots and tubers,0.83,2,0,0,0,0.0,False
+281,24,"way-type, head, unit, milling, numerically","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,9,0,0,0,0.0,False
+26,23,"punched, needle, tufted, turf, carpets",57 Carpets and other textile floor coverings,0.96,2,0,0,0,0.0,False
+35,23,"furskins, seal, paws, dressed, pups",43 Furskins and artificial fur; manufactures thereof,1.0,5,0,0,0,0.0,False
+62,23,"gallus, fowls, domesticus, species, necks",02 Meat and edible meat offal,1.0,1,0,0,0,0.0,False
+170,23,"locks, clasps, base, hinges, mountings",83 Miscellaneous articles of base metal,1.0,4,0,0,0,0.0,False
+196,23,"self-propelled, shovel, loaders, front-end, tunnelling","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,7,0,0,1,0.0,False
+234,23,"flour, wheat, malt, roasted, starch",11 Products of the milling industry; malt; starches; inulin; wh,1.0,2,0,0,0,0.0,False
+0,22,"cabled, folded, multiple, decitex, linear",52 Cotton,1.0,2,0,0,0,0.0,False
+74,22,"staple, modacrylic, mixed, acrylic, predominantly",55 Man-made staple fibres,1.0,3,0,0,0,0.0,False
+88,22,"palm, kernel, babassu, fractions, crude",15 Animal or vegetable fats and oils and their cleavage product,1.0,4,0,0,0,0.0,False
+90,22,"shotguns, weapons, military, pistols, cartridges",93 Arms and ammunition; parts and accessories thereof,0.95,3,0,0,0,0.0,False
+111,22,"tracksuit, identical, lined, tops, fabric","62 Articles of apparel and clothing accessories, not knitted or",1.0,5,0,0,0,0.0,False
+140,22,"terry, narrow, towelling, fabrics, woven",58 Special woven fabrics; tufted textile fabrics; lace; tapestr,1.0,3,0,0,0,0.0,False
+145,22,"hides, skins, buffalo, unsplit, animals",41 Raw hides and skins (other than furskins) and leather,1.0,1,0,0,0,0.0,False
+225,22,"ferro-chromium, ferro-manganese, ferro-silicon, carbon, ferro-tungsten",72 Iron and steel,1.0,1,0,0,0,0.0,False
+228,22,"charcoal, bamboo, sawdust, logs, incense",44 Wood and articles of wood; wood charcoal,1.0,1,0,0,0,0.0,False
+247,22,"receptacles, porcelain, china, pottery, statuettes",69 Ceramic products,1.0,4,0,0,2,0.0,False
+48,21,"inflatable, pleasure, boats, outboard, sailboats","89 Ships, boats and floating structures",0.86,3,0,0,0,0.0,False
+80,21,"rolling, indentations, ribs, deformations, grooves",72 Iron and steel,1.0,4,0,0,1,0.0,False
+96,21,"cold-reduced, cold-rolled, flat-rolled, stainless, nickel",72 Iron and steel,1.0,4,0,0,0,0.0,False
+110,21,"coils, flat-rolled, hot-rolled, worked, stainless",72 Iron and steel,1.0,2,0,0,0,0.0,False
+132,21,"ensembles, ski, swimwear, girls, women","62 Articles of apparel and clothing accessories, not knitted or",0.67,1,0,0,0,0.0,False
+136,21,"tractors, road, semi-trailers, pedestrian-controlled, wheeled","87 Vehicles other than railway or tramway rolling stock, and pa",1.0,5,0,0,0,0.0,False
+171,21,"tyres, pneumatic, buses, lorries, cars",40 Rubber and articles thereof,1.0,3,0,0,0,0.0,False
+175,21,"self-contained, hand, working, operating, source","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,8,0,0,0,0.0,False
+184,21,"salts, alkaloids, inn, metamfetamine, opium",29 Organic chemicals,0.95,3,0,0,0,0.0,False
+187,21,"isomers, benzene, hydrocarbons, cyclenes, cumene",29 Organic chemicals,0.9,2,0,0,0,0.0,False
+190,21,"hoses, pipes, rigid, tubes, vulcanised",39 Plastics and articles thereof,0.57,4,0,0,0,0.0,False
+4,20,"parboiled, rice, semi-milled, glazed, milled",10 Cereals,1.0,1,0,0,0,0.0,False
+11,20,"tugs, warships, vessels, seagoing, subheading","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,2,0,0,0,0.0,False
+36,20,"vaccinium, vitis-idaea, macrocarpon, oxycoccos, cranberry","20 Preparations of vegetables, fruit, nuts or other parts of pl",0.7,2,0,0,0,0.0,False
+75,20,"trailers, semi-trailers, propelled, running, tanker","87 Vehicles other than railway or tramway rolling stock, and pa",0.95,3,0,0,0,0.0,False
+97,20,"petticoats, skirts, dresses, divided, girls","62 Articles of apparel and clothing accessories, not knitted or",0.55,2,0,0,0,0.0,False
+128,20,"cold-finished, cold-formed, nickel, circular, stainless",72 Iron and steel,1.0,3,0,0,0,0.0,False
+151,20,"wallcoverings, polyurethane, textile, parallel, backing","59 Impregnated, coated, covered or laminated textile fabrics; t",1.0,3,0,0,0,0.0,False
+165,20,"crushed, ground, cinnamon, seeds, cinnamon-tree","09 Coffee, tea, mate and spices",1.0,1,0,0,0,0.0,False
+220,20,"cameras, cinematographic, photographic, projectors, automatically","90 Optical, photographic, cinematographic, measuring, checking,",0.85,5,0,0,0,0.0,False
+233,20,"groats, meal, pellets, marc, feeding",11 Products of the milling industry; malt; starches; inulin; wh,0.7,4,0,0,0,0.0,False
+256,20,"meranti, palissandre, kempas, merbau, kapur",44 Wood and articles of wood; wood charcoal,1.0,2,0,0,0,0.0,False
+258,20,"kraft, soda, kraftliner, sulphate, uncoated","48 Paper and paperboard; articles of paper pulp, of paper or of",1.0,2,0,0,0,0.0,False
+49,19,"signalling, traffic, burglar, alarms, indicator",85 Electrical machinery and equipment and parts thereof; sound ,0.95,3,0,0,2,0.0,False
+68,19,"patterns, relief, clad, simply, plated",72 Iron and steel,1.0,4,0,0,0,0.0,False
+109,19,"silicon-electrical, flat-rolled, cold-reduced, cold-rolled, alloy",72 Iron and steel,1.0,4,0,0,5,0.0,False
+124,19,"albumin, proteins, casein, unfit, egg",35 Albuminoidal substances; modified starches; glues; enzymes,1.0,1,0,0,0,0.0,False
+126,19,"bouquets, buds, ornamental, suitable, branches","06 Live trees and other plants; bulbs, roots and the like; cut ",1.0,3,0,0,0,0.0,False
+131,19,"ensembles, suits, ski, tracksuits, swimwear","62 Articles of apparel and clothing accessories, not knitted or",0.68,5,0,0,0,0.0,False
+164,19,"passes, bran, sharps, sifting, sieve",23 Residues and waste from the food industries; prepared animal,0.95,3,0,0,0,0.0,False
+227,19,"compasses, surveying, levels, rangefinders, photogrammetrical","90 Optical, photographic, cinematographic, measuring, checking,",1.0,5,0,0,0,0.0,False
+242,19,"nominal, commercial, bottles, conveyance, packing",70 Glass and glassware,1.0,4,0,0,0,0.0,False
+284,19,"seed, sowing, grass, poa, seeds","12 Oil seeds and oleaginous fruits; miscellaneous grains, seeds",1.0,4,0,0,0,0.0,False
+286,19,"piperidine, gamma-butyrolactone, hydantoin, epsilon-caprolactam, carbofuran",29 Organic chemicals,1.0,4,0,0,0,0.0,False
+16,18,"umbrellas, springs, sticks, sun, leaves",73 Articles of iron or steel,0.56,2,0,0,0,0.0,False
+17,18,"gliders, satellites, spacecraft, aircraft, launch","88 Aircraft, spacecraft, and parts thereof",1.0,3,0,0,0,0.0,False
+23,18,"veneering, slicing, palissandre, plywood, laminated",44 Wood and articles of wood; wood charcoal,1.0,3,0,0,0,0.0,False
+44,18,"scales, gauging, using, means, weighing","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,3,0,0,0,0.0,False
+63,18,"apples, juices, value, papaws, jackfruit","20 Preparations of vegetables, fruit, nuts or other parts of pl",1.0,4,0,0,0,0.0,False
+95,18,"pharmaceutical, edible, offal, skirt, hinnies",02 Meat and edible meat offal,0.94,4,0,0,0,0.0,False
+122,18,"carded, combed, silk, fine, hair","51 Wool, fine or coarse animal hair; horsehair yarn and woven f",0.94,3,0,0,0,0.0,False
+125,18,"bulbs, dormant, narcissi, roots, chicory","12 Oil seeds and oleaginous fruits; miscellaneous grains, seeds",0.56,2,0,0,0,0.0,False
+146,18,"leather, patent, chamois, parchment-dressed, splits",41 Raw hides and skins (other than furskins) and leather,1.0,5,0,0,0,0.0,False
+147,18,"methylpentan-, ketones, ketone, oxygen, function",29 Organic chemicals,1.0,2,0,0,0,0.0,False
+186,18,"perfluorooctane, sulphonamide, sulphonate, indole-, n-methylperfluorooctane",29 Organic chemicals,0.94,3,0,0,0,0.0,False
+194,18,"years, old, collections, collectors, drawings","97 Works of art, collectors' pieces and antiques",1.0,4,0,0,0,0.0,False
+214,18,"slag, ash, residues, leaded, mainly","26 Ores, slag and ash",1.0,2,0,0,0,0.0,False
+215,18,"twice, semi-finished, casting, continuous, cross-section",72 Iron and steel,1.0,1,0,0,0,0.0,False
+226,18,"ware, cans, implement, nature, ladles",73 Articles of iron or steel,0.56,4,0,0,0,0.0,False
+252,18,"zinc, lead, unwrought, alloyed, bullion",78 Lead and articles thereof,0.5,3,0,0,0,0.0,False
+5,17,"brown, husked, rice, parboiled, grain",10 Cereals,1.0,3,0,0,0,0.0,False
+9,17,"precious, facility, stop-watch, wrist-watches, watch",91 Clocks and watches and parts thereof,1.0,3,0,0,0,0.0,False
+32,17,"driver, cylinder, persons, capacity, propulsion","87 Vehicles other than railway or tramway rolling stock, and pa",1.0,5,0,0,0,0.0,False
+105,17,"squid, sagittatus, ommastrephes, loligo, octopus","03 Fish and crustaceans, molluscs and other aquatic invertebrat",0.94,1,0,0,0,0.0,False
+107,17,"sections, hot-drawn, extruded, height, non-alloy",72 Iron and steel,1.0,9,0,0,15,0.0,False
+166,17,"coffee, essences, roasted, decaffeinated, tea",21 Miscellaneous edible preparations,0.59,3,0,0,0,0.0,False
+189,17,"magnesium, catalysts, compound, substance, raspings","25 Salt; sulphur; earths and stone; plastering materials, lime ",0.29,3,0,0,0,0.0,False
+269,17,"washing, laundry-type, fully-automatic, made-up, linen","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,6,0,0,0,0.0,False
+270,17,"piece, embroidered, motifs, strips, tapestries",58 Special woven fabrics; tufted textile fabrics; lace; tapestr,0.94,3,0,0,0,0.0,False
+64,16,"whisky, scotch, blended, malt, pitch","22 Beverages, spirits and vinegar",0.94,3,0,0,0,0.0,False
+85,16,"underpants, nightshirts, pyjamas, singlets, boys","61 Articles of apparel and clothing accessories, knitted or cro",0.5,1,0,0,0,0.0,False
+116,16,"grape, value, brix, unfermented, juice","20 Preparations of vegetables, fruit, nuts or other parts of pl",1.0,2,0,0,0,0.0,False
+117,16,"trees, cuttings, plants, roots, young","06 Live trees and other plants; bulbs, roots and the like; cut ",1.0,1,0,0,0,0.0,False
+133,16,"maltodextrine, glucose, syrup, premixes, food",23 Residues and waste from the food industries; prepared animal,0.88,2,0,0,0,0.0,False
+154,16,"oils, minerals, undergoing, basic, bituminous","27 Mineral fuels, mineral oils and products of their distillati",1.0,7,0,0,13,0.0,False
+176,16,"spp, catla, hoeveni, piceus, ctenopharyngodon","03 Fish and crustaceans, molluscs and other aquatic invertebrat",1.0,2,0,0,0,0.0,False
+185,16,"methylthio, bis, ethanethiol, methionine, m-phenylenediamine",29 Organic chemicals,1.0,3,0,0,0,0.0,False
+240,16,"mushrooms, agaricus, genus, truffles, provisionally",07 Edible vegetables and certain roots and tubers,0.69,2,0,0,0,0.0,False
+283,16,"sowing, seeds, broken, sunflower, poppy","12 Oil seeds and oleaginous fruits; miscellaneous grains, seeds",1.0,2,0,0,0,0.0,False
+287,16,"holders, machine, tools, work, tool","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,3,0,0,0,0.0,False
+289,16,"carbides, cermets, gear, metals, cutting","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,8,0,0,0,0.0,False
+290,16,"dishwashing, money-changing, beverage-vending, goods-vending, wrapping","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,3,0,0,0,0.0,False
+10,15,"reciprocating, cylinder, spark-ignition, piston, engines","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,5,0,0,0,0.0,False
+25,15,"pullovers, waistcoats, jerseys, cardigans, wadded","61 Articles of apparel and clothing accessories, knitted or cro",1.0,4,0,0,0,0.0,False
+69,15,"simply, cold-reduced, cold-rolled, coils, electrical",72 Iron and steel,1.0,5,0,0,0,0.0,False
+70,15,"pile, galloon, warp, knit, knitting",60 Knitted or crocheted fabrics,1.0,2,0,0,0,0.0,False
+114,15,"compensated, bovine, forequarters, quarters, unseparated",02 Meat and edible meat offal,0.8,2,0,0,0,0.0,False
+181,15,"books, letter, pads, paperboard, binders","48 Paper and paperboard; articles of paper pulp, of paper or of",0.8,2,0,0,0,0.0,False
+182,15,"pens, ball-point, pencils, leads, markers",96 Miscellaneous manufactured articles,1.0,1,0,0,0,0.0,False
+231,15,"making, pulp, slitting, paper, paperboard","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,3,0,0,0,0.0,False
+235,15,"salt, sulphur, activated, barium, fluorspar","25 Salt; sulphur; earths and stone; plastering materials, lime ",0.93,2,0,0,0,0.0,False
+239,15,"calendering, mills, metal-rolling, rolling, cold-rolling","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,4,0,0,0,0.0,False
+264,15,"projecting, dispersing, appliances, spraying, blasting","84 Nuclear reactors, boilers, machinery and mechanical applianc",1.0,8,0,0,3,0.0,False
+55,33,"butter, milk, fat, concentrated, sweetening",04 Dairy produce; birds' eggs; natural honey; edible products o,0.73,0,0,0,0,,False
+37,23,"biscuits, waffles, wafers, cocoa, toasted","19 Preparations of cereals, flour, starch or milk; pastrycooks'",1.0,0,0,0,0,,False
+61,23,"guinea, fowls, domestic, parent, grandparent",01 Live animals,0.57,0,0,0,0,,False
+177,21,"oncorhynchus, trout, mykiss, salmo, salmon","03 Fish and crustaceans, molluscs and other aquatic invertebrat",1.0,0,0,0,0,,False
+246,20,"refractory, siliceous, ceramic, bricks, tiles",69 Ceramic products,1.0,0,0,0,0,,False
+14,19,"shoes, soles, footwear, uppers, toy","64 Footwear, gaiters and the like; parts of such articles",1.0,0,0,0,0,,False
+91,19,"lighters, propellent, fuelled, fuels, pocket",36 Explosives; pyrotechnic products; matches; pyrophoric alloys,0.74,0,0,0,1,,False
+27,18,"flocked, schumacks, hand-woven, karamanie, kelem",57 Carpets and other textile floor coverings,1.0,0,0,0,0,,False
+216,17,"semi-finished, casting, continuous, cross-section, square",72 Iron and steel,1.0,0,0,0,0,,False
+217,15,"corks, cork, stoppers, capsules, cylindrical",45 Cork and articles of cork,0.8,0,0,0,0,,False

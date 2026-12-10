@@ -7,11 +7,13 @@ embedding.py used:
     Description: <description>
     Parent headings: <chapter> > <heading> > <HS6 subheading>
 
+(or, with --text description, only the description: without the parent headings, products are
+grouped by what they are rather than by where they sit in the nomenclature, which suits clustering)
 and embedded with a sentence-transformers model (normalised, so a dot product is the cosine
 similarity). The labelled reference codes are among these codes, so one run serves every
 reference file and codebook: train_logistic.py picks their rows out of the matrix.
 
-Output folder (default outputs/embeddings/<model>_tok<max tokens>/):
+Output folder (default outputs/embeddings/<model>_tok<max tokens>/, with _desc added for --text description):
 
     embeddings.npy  float32 matrix, one row per code, in the order of codes.csv
     codes.csv       cn8, hs4, description, parents, text (read it with dtype=str)
@@ -21,6 +23,7 @@ Usage (from the repository root):
     python scripts/embed_codes.py                                   # all-MiniLM-L6-v2
     python scripts/embed_codes.py --model BAAI/bge-base-en-v1.5 --max-tokens 256
     python scripts/embed_codes.py --model models/minilm-ai-corpus   # the fine-tuned MiniLM
+    python scripts/embed_codes.py --model models/minilm-ai-corpus --text description
 """
 import argparse
 import json
@@ -47,6 +50,8 @@ def main() -> None:
                    help=f"Hugging Face name or local folder of the model (default {DEFAULT_MODEL})")
     p.add_argument("--max-tokens", type=int, default=None,
                    help="override the model's token limit; default: the model's own")
+    p.add_argument("--text", choices=["full", "description"], default="full",
+                   help="full: code, description and parent headings (default); description: the description only")
     p.add_argument("--cn-file", type=Path, default=DEFAULT_CN_FILE, help="Eurostat CN.txt")
     p.add_argument("--batch-size", type=int, default=64, help="texts embedded at once (default 64)")
     p.add_argument("--out", type=Path, default=None,
@@ -55,7 +60,8 @@ def main() -> None:
     args = p.parse_args()
 
     name = Path(args.model.rstrip("/")).name
-    out = args.out or DEFAULT_OUT_ROOT / f"{name}_tok{args.max_tokens or 'default'}"
+    suffix = "_desc" if args.text == "description" else ""
+    out = args.out or DEFAULT_OUT_ROOT / f"{name}_tok{args.max_tokens or 'default'}{suffix}"
     if (out / "embeddings.npy").exists() and not args.overwrite:
         sys.exit(f"error: {out} already holds embeddings; pass --overwrite or choose another --out")
     if not args.cn_file.exists():
@@ -63,6 +69,8 @@ def main() -> None:
 
     codes = load_code(args.cn_file, VALID_ON)
     codes["hs4"] = codes.cn8.str[:4]
+    if args.text == "description":
+        codes["text"] = codes.description
     print(f"{len(codes):,} CN8 codes valid on {VALID_ON}")
 
     model = load_model(args.model, args.max_tokens)
@@ -87,7 +95,7 @@ def main() -> None:
     import sentence_transformers
     import torch
     (out / "run.json").write_text(json.dumps({
-        "model": args.model, "max_tokens": limit, "dimension": int(X.shape[1]), "codes": len(codes),
+        "model": args.model, "text": args.text, "max_tokens": limit, "dimension": int(X.shape[1]), "codes": len(codes),
         "valid_on": str(VALID_ON), "cn_file": args.cn_file.name, "share_of_texts_cut": round(cut, 4),
         "normalized": True, "seconds": round(seconds, 1), "device": str(model.device),
         "versions": {"sentence_transformers": sentence_transformers.__version__, "torch": torch.__version__},

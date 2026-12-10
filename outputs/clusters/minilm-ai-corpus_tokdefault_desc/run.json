@@ -1,0 +1,26 @@
+{
+ "embeddings": "outputs/embeddings/minilm-ai-corpus_tokdefault_desc",
+ "model": "models/minilm-ai-corpus",
+ "text": "description",
+ "labels": [
+  "/Users/oerdal/Desktop/ml4s-ai-traded-goods/outputs/labels/random_n1000_seed2026__codebook_v5/labels.csv",
+  "/Users/oerdal/Desktop/ml4s-ai-traded-goods/outputs/labels/waugh_oversample_n1000_seed2026__codebook_v5/labels.csv"
+ ],
+ "umap_dims": 10,
+ "neighbors": 15,
+ "min_cluster_size": 15,
+ "min_samples": 5,
+ "min_labelled": 3,
+ "ai_share": 0.5,
+ "seed": 42,
+ "clusters": 259,
+ "noise_share": 0.132,
+ "ari_vs_hs_chapter": 0.204,
+ "ari_vs_opus_category": 0.001,
+ "ari_vs_ai_not_ai": 0.001,
+ "ai_regions": 11,
+ "labelled_ai_codes_in_ai_regions": "119 of 221",
+ "candidates": 265,
+ "candidates_in_waugh_high_hs6": 48,
+ "date": "2026-12-10T02:31:06"
+}
