@@ -1,4 +1,4 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -9,6 +9,8 @@
 \usepackage{enumitem}
 \usepackage{array}
 \usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 
 \setlist{nosep, leftmargin=*}
 \setlength{\parindent}{0pt}
@@ -19,7 +21,8 @@
 \newcommand{\vsbge}{\textsuperscript{\textdagger}}
 
 \title{AI-related goods in EU trade: results}
-\author{ML4Science project, CS-433}
+\author{Sanem Sarioglu, Ozan Erdal, Ana Zaric\\[2pt]
+  \small ML4Science project, CS-433. Supervisor: Angelo Cuzzola, STIP lab, EPFL}
 \date{Status of 11 December 2026}
 
 \begin{document}
@@ -38,10 +41,42 @@ each a script in the repository:
   \item \textbf{Cluster} the embeddings without labels to find missed AI codes.
 \end{enumerate}
 
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  stage/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+               minimum height=12mm, text width=24mm, fill=gray!8},
+  data/.style={draw, align=center, font=\footnotesize, minimum height=8mm, text width=22mm},
+  script/.style={font=\scriptsize\ttfamily, text=gray!70!black, align=center},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+  \node[data] (cn) {9,793 CN8 codes\\(Eurostat)};
+  \node[stage, right=of cn] (sample) {\textbf{1 Sample}\\1,000 codes:\\random, oversampled};
+  \node[stage, right=of sample] (label) {\textbf{2 Label}\\Opus + codebook\\(v3, v5, v6)};
+  \node[stage, right=of label] (classify) {\textbf{4 Classify}\\2 logistic regr.\\HS4-grouped CV};
+  \node[data, right=of classify] (out) {Category + level\\for every code};
+  \node[stage, below=10mm of label] (embed) {\textbf{3 Embed}\\MiniLM, BGE\\(plain, fine-tuned)};
+  \node[stage, right=of embed] (cluster) {\textbf{5 Cluster}\\UMAP + HDBSCAN\\AI regions};
+  \node[script, below=0.5mm of sample] {sample\_random.py\\sample\_waugh\_oversample.py};
+  \node[script, below=0.5mm of label] {label\_opus.py};
+  \node[script, above=0.5mm of classify] {train\_logistic.py};
+  \node[script, below=0.5mm of embed] {embed\_codes.py\\finetune\_minilm.py};
+  \node[script, below=0.5mm of cluster] {cluster\_codes.py};
+  \draw[arr] (cn) -- (sample);
+  \draw[arr] (sample) -- (label);
+  \draw[arr] (label) -- (classify);
+  \draw[arr] (classify) -- (out);
+  \draw[arr] (cn.south) |- (embed.west);
+  \draw[arr] (embed.north east) -- node[right, font=\scriptsize, pos=0.4]{vectors} (classify.south west);
+  \draw[arr] (embed) -- (cluster);
+\end{tikzpicture}
+\caption{Pipeline. Grey boxes are steps; the script that runs each step is printed next to it.}
+\end{figure}
+
 \section{Sampling: random and Waugh-oversampled}
 AI goods are rare: a random sample of 1,000 codes holds only 29 to 60 AI codes (3\% to 6\%) and 6 core-AI
 codes, too few to train or evaluate a classifier. We kept it because it is unbiased, and added an
-oversampled sample with three strata: 40\% from HS6 groups that Waugh (2026) rated High for US codes,
+oversampled sample with three strata: 40\% from HS6 groups that Waugh (2026)~\cite{waugh2026} rated High for US codes,
 30\% from the other codes of chapters 84, 85 and 90 (where AI goods Waugh missed would be), and 30\% from
 the rest. This sample holds 127 to 212 AI codes and 19 core-AI codes. Every code carries a weight (codes in
 its stratum divided by codes drawn), so totals can still be estimated for all 9,793 codes. Waugh's ratings
@@ -81,6 +116,14 @@ mark AI accelerators (processors, computer units, electronic assemblies of compu
 most defensible list: it removes general goods such as capacitors, copper wire and motors and halves the
 estimated number of AI codes. The 19 core-AI codes are identical under all three versions, so the codebook
 decides how wide the Minor fringe is.
+
+\textbf{Dedicated is not reproducible, so we wrote v7.} Under v5 and v6, Dedicated depends on Opus's guess
+of what share of a code's traded value is AI hardware, a share no statistic reports. The guess is unstable:
+computer systems (84714900) are Dedicated in one sample and Major in the other under v5, and the reverse under
+v6, and multichip processors (85423119) are Dedicated while other processors (85423190) stay Major. It is
+the only core-AI label that changes between repeated runs (Section~\ref{sec:robust}). Codebook v7 keeps v6 and
+restores v3's rule: Dedicated only when the description itself names AI hardware. Core AI is Major or
+Dedicated, so this changes no core-AI total.
 
 \section{Embedding models}
 \begin{itemize}
@@ -200,14 +243,50 @@ High. It contains clear misses such as D-RAMs and processing units, but also wor
 explosive safety fuses next to electrical fuses. Clustering complements the classifiers; it does not replace
 labelling.
 
+\section{Validation and robustness}\label{sec:robust}
+\textbf{The reference labels are stable.} The two samples share 110 codes, so Opus labelled each of them
+twice with the same codebook, in separate batches. The labels are identical for 110 of 110 codes under v3,
+108 under v5 and 109 under v6. The only core-AI disagreement is computer systems (84714900), Dedicated in one
+run and Major in the other, which is why v7 drops the value rule for Dedicated. All 6,000 Opus answers were
+valid, and every raw response is stored, since Opus cannot be rerun identically.
+
+\textbf{The core-AI list does not depend on the codebook.} The same 19 codes are core AI under v3, v5 and v6;
+the codebooks only move codes between Minor and None.
+
+\textbf{The scores are not inflated by near-duplicates.} Cross-validation holds out whole 4-digit headings,
+so neighbouring codes with near-identical descriptions (for example two sizes of DRAM) never sit in both
+training and test. Model differences are tested with a paired bootstrap over HS4 headings, so a difference
+counts only if it holds across product families.
+
+\textbf{The conclusions hold across all 24 runs} (2 samples $\times$ 3 codebooks $\times$ 4 models).
+Oversampling raises every score for every model and codebook. Fine-tuning raises core-AI F1 on the
+oversample under all three codebooks for both models; for MiniLM the gain is always significant and costs
+nothing elsewhere, for BGE it costs category macro F1.
+
+\textbf{Dimensionality reduction does not change the picture.} Reducing the embeddings with PCA (fitted on
+the training folds only) never improved the scores consistently and, on the random sample, hurt BGE at 16
+or 32 dimensions, so we
+keep the full 384 and 768 dimensions.
+
+\textbf{Categories.} Category 6 (AI-embedded products) has only 1 to 3 examples per sample, too few to learn.
+We propose that the next Opus run oversample its headings (computers 8471, phones 8517, industrial robots 8479,
+unmanned aircraft 8806) so that every category has enough examples.
+
 \section{Conclusions}
 \begin{itemize}
   \item Oversampling with Waugh's ratings is the largest single improvement; the weights keep estimates unbiased.
   \item Codebook v5 balances a defensible list with enough examples; v6 is cleaner but halves the positives.
+        Their value-based Dedicated rule is not reproducible, which codebook v7 fixes.
   \item BGE-base is the best general classifier; fine-tuning lifts core-AI F1, at a cost in category F1 for BGE.
   \item Next steps: label all 9,793 codes with Opus (about \$22), use classifiers and clusters to prioritise
-        checks, test codebook v7.
+        checks, test codebook v7, oversample AI-embedded products.
 \end{itemize}
 \textit{Limitations: all scores measure agreement with Opus labels, not ground truth.}
+
+\begin{thebibliography}{1}
+\small
+\bibitem{waugh2026} M.~E. Waugh. Trade in AI-related products. \emph{Federal Reserve Bank of Minneapolis
+  Quarterly Review}, 46(1), 2026. \url{https://doi.org/10.21034/qr.4612}
+\end{thebibliography}
 
 \end{document}
