@@ -1,0 +1,18 @@
+{
+ "mode": "evaluate",
+ "embeddings": "outputs/embeddings/bge-ai-corpus_tokdefault",
+ "model": "models/bge-ai-corpus",
+ "max_tokens": 512,
+ "dimension": 768,
+ "reference_file": "outputs/labels/waugh_oversample_n1000_seed2026__codebook_v3/labels.csv",
+ "reference_sha256": "8663f006aa5d",
+ "reference_codes": 1000,
+ "seed": 0,
+ "n_folds": 5,
+ "versions": {
+  "sklearn": "1.9.1",
+  "sentence_transformers": "6.3.0",
+  "torch": "2.15.0"
+ },
+ "date": "2026-12-10T04:08:22"
+}

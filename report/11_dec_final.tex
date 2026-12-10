@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep, leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% significance markers used in the tables
+\newcommand{\sig}{\textsuperscript{*}}
+\newcommand{\vsbge}{\textsuperscript{\textdagger}}
+
+\title{AI-related goods in EU trade: results}
+\author{ML4Science project, CS-433}
+\date{Status of 11 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Goal and pipeline}
+We want to know which of the 9,793 EU product codes (CN8, valid on 1 January 2026) are AI-related goods.
+Each code gets a category (1 to 7, where 7 is Not AI-related) and a level (None, Minor, Major, Dedicated).
+Major and Dedicated together form ``core AI''. No official list exists, so we build one in five steps,
+each a script in the repository:
+\begin{enumerate}
+  \item \textbf{Sample} 1,000 codes, once at random and once with oversampling of likely AI codes.
+  \item \textbf{Label} each sample with Claude Opus, following a written codebook (three versions).
+  \item \textbf{Embed} the text of all 9,793 codes with a sentence-embedding model (four models).
+  \item \textbf{Classify} all codes with two logistic regressions trained on the 1,000 labelled codes.
+  \item \textbf{Cluster} the embeddings without labels to find missed AI codes.
+\end{enumerate}
+
+\section{Sampling: random and Waugh-oversampled}
+AI goods are rare: a random sample of 1,000 codes holds only 29 to 60 AI codes (3\% to 6\%) and 6 core-AI
+codes, too few to train or evaluate a classifier. We kept it because it is unbiased, and added an
+oversampled sample with three strata: 40\% from HS6 groups that Waugh (2026) rated High for US codes,
+30\% from the other codes of chapters 84, 85 and 90 (where AI goods Waugh missed would be), and 30\% from
+the rest. This sample holds 127 to 212 AI codes and 19 core-AI codes. Every code carries a weight (codes in
+its stratum divided by codes drawn), so totals can still be estimated for all 9,793 codes. Waugh's ratings
+are never used as labels.
+
+\section{Reference labels and codebooks}
+Opus (\texttt{claude-opus-5-5}, medium effort) labelled every sampled code under each codebook from its CN8
+code and description, answering in a fixed JSON format with a label and a reason. All 6,000 batch requests
+returned valid labels, for about \$13.
+
+The three codebooks build on each other, so each step tests one kind of change:
+\begin{itemize}
+  \item \textbf{v3 (baseline):} the level follows the product as described. Dedicated requires the
+        description to name AI hardware, which no CN8 code does.
+  \item \textbf{v5:} the level follows what most of the traded value is used for, so GPU boards traded as
+        ``electronic assemblies of computers'' can be Dedicated; four unclear cases are clarified.
+  \item \textbf{v6:} v5 with closed lists of AI-related goods, and ``if in doubt, None''.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Opus labels per codebook. Core AI = Major or Dedicated; the estimate for all codes uses the random sample.}
+\begin{tabular}{l>{\centering\arraybackslash}p{2.3cm}>{\centering\arraybackslash}p{2.3cm}>{\centering\arraybackslash}p{3.2cm}>{\centering\arraybackslash}p{2.8cm}}
+\toprule
+Codebook & AI codes, random & AI codes, oversampled & Core AI, oversampled (Dedicated) & Est.\ AI codes, all 9,793 \\
+\midrule
+v3 & 60 & 212 & 19 (0) & about 590 \\
+v5 & 50 & 195 & 19 (3) & about 490 \\
+v6 & 29 & 127 & 19 (5) & about 280 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What each codebook offers.} v3 gives the most AI examples to learn from, but its Minor level
+includes general goods with only a possible AI use. v5 changes only 22 of 1,000 oversampled labels and can
+mark AI accelerators (processors, computer units, electronic assemblies of computers) as Dedicated. v6 is the
+most defensible list: it removes general goods such as capacitors, copper wire and motors and halves the
+estimated number of AI codes. The 19 core-AI codes are identical under all three versions, so the codebook
+decides how wide the Minor fringe is.
+
+\section{Embedding models}
+\begin{itemize}
+  \item \textbf{all-MiniLM-L6-v2 (plain):} small (22 million parameters, 384 dimensions), embeds all codes in
+        20 seconds on a laptop. Our baseline.
+  \item \textbf{MiniLM fine-tuned on an AI-hardware corpus:} the same model, trained for 8 more minutes to
+        match the titles and passages of 16,179 Wikipedia, arXiv and OpenAlex texts about chips, chip
+        production and data centres. It uses no labels, so it cannot leak the evaluation targets.
+  \item \textbf{bge-base-en-v1.5:} a larger general model (109 million parameters, 768 dimensions, 512-token
+        limit), trained for retrieval. It embeds all codes in 2 minutes.
+  \item \textbf{BGE fine-tuned on the same corpus:} the same pairs, in batches of 16 instead of 32 and with
+        texts cut at 192 tokens to fit in 16\,GB of memory (29 minutes).
+\end{itemize}
+Each model embeds the same text for every code (code, description and parent headings).
+
+\section{Logistic regression results}
+\textbf{Set-up.} Two multinomial logistic regressions sit on top of the embeddings: one predicts the
+category, one the level, and each code receives the valid category-level pair with the highest combined
+probability. Classes are weighted by inverse frequency.
+
+\textbf{Evaluation.} Five-fold cross-validation in which each fold holds out whole 4-digit HS headings, so
+that near-identical neighbours never sit on both sides of a split. We report F1 scores, not accuracy: 80\% to
+97\% of codes are Not AI-related, so a model that always answers None reaches 94\% accuracy on the random
+sample but an F1 of zero. Three F1 scores answer three questions:
+\begin{itemize}
+  \item \textbf{AI vs not-AI F1:} does the model find the AI-related codes at all?
+  \item \textbf{Core-AI F1:} does it find the Major and Dedicated codes?
+  \item \textbf{Category macro F1:} does it put AI codes in the right category? (average over the 7 categories)
+\end{itemize}
+\sig\ marks a significant difference from plain MiniLM, \vsbge\ one between fine-tuned BGE and BGE-base
+(paired bootstrap over HS4 headings, 95\%).
+
+\begin{table}[h]
+\centering
+\caption{AI vs not-AI F1 (AI = any label other than Not AI-related)}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Random sample} & \multicolumn{3}{c}{Waugh-oversampled sample} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & v3 & v5 & v6 & v3 & v5 & v6 \\
+\midrule
+Plain MiniLM      & 0.52 & 0.46 & 0.42 & 0.68 & 0.67 & 0.52 \\
+Fine-tuned MiniLM & 0.53 & 0.49 & 0.45 & 0.70 & 0.67 & 0.52 \\
+BGE-base          & 0.53 & 0.47 & 0.47 & 0.69 & \textbf{0.73}\sig & \textbf{0.59}\sig \\
+Fine-tuned BGE    & 0.52 & 0.47 & 0.46 & 0.73 & 0.70 & \textbf{0.59}\sig \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Core-AI F1 (Major or Dedicated)}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Random sample} & \multicolumn{3}{c}{Waugh-oversampled sample} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & v3 & v5 & v6 & v3 & v5 & v6 \\
+\midrule
+Plain MiniLM      & 0.12 & 0.11 & 0.12 & 0.29 & 0.33 & 0.29 \\
+Fine-tuned MiniLM & 0.11 & 0.29 & 0.13 & \textbf{0.59}\sig & \textbf{0.50}\sig & \textbf{0.50}\sig \\
+BGE-base          & 0.15 & 0.24 & 0.20 & 0.33 & 0.47 & 0.47\sig \\
+Fine-tuned BGE    & 0.12 & 0.17 & 0.20 & 0.49 & 0.52 & \textbf{0.60}\sig \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Category macro F1}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Random sample} & \multicolumn{3}{c}{Waugh-oversampled sample} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & v3 & v5 & v6 & v3 & v5 & v6 \\
+\midrule
+Plain MiniLM      & 0.37 & 0.34 & 0.30 & 0.52 & 0.52 & 0.49 \\
+Fine-tuned MiniLM & 0.36 & 0.35 & 0.34 & 0.50 & 0.50 & 0.48 \\
+BGE-base          & 0.37 & 0.31 & 0.35 & 0.53 & \textbf{0.58}\sig & \textbf{0.54}\sig \\
+Fine-tuned BGE    & 0.35 & 0.34 & 0.34 & 0.51 & 0.51\vsbge & 0.47\vsbge \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What the tables show:}
+\begin{itemize}
+  \item \textbf{Oversampling matters more than the model.} Every score is higher with 127 to 212 AI examples
+        than with 29 to 60; the random-sample results (6 core-AI codes) are too uncertain to rank models.
+  \item \textbf{BGE-base is best at finding AI codes and placing them in a category.} It reaches the highest
+        AI vs not-AI F1 (0.73 under v5) and category macro F1 (0.58), significantly above plain MiniLM under
+        v5 and v6. It costs a five times larger model and six times slower embedding.
+  \item \textbf{Fine-tuned MiniLM is best at finding core AI.} Fine-tuning roughly doubles core-AI F1 on the
+        oversampled sample (0.29 to 0.59 under v3), at no extra cost, by separating chips and computers from
+        the Minor fringe. It does not help with AI vs not-AI or categories. Its core-AI scores are higher than
+        BGE-base's but not significantly.
+  \item \textbf{Fine-tuned BGE shows the same trade-off.} Core-AI F1 rises (0.47 to 0.60 under oversampled
+        v6), but category macro F1 falls significantly below BGE-base (0.58 to 0.51 under v5). The domain
+        vocabulary separates core AI from the fringe but blurs the categories.
+  \item \textbf{Plain MiniLM} is a fast baseline and the weakest model on every score.
+  \item \textbf{Codebooks.} AI vs not-AI F1 falls under v6 for all models, which leaves fewer and more
+        borderline positives; v5 scores best overall. Category 6 has only 1 to 3 examples and is never
+        predicted, which costs every macro F1 about 0.14.
+\end{itemize}
+The classifiers cannot yet replace the LLM: the best one misses a fifth of the AI codes and flags one
+non-AI code for every two AI codes it finds. They are best used to rank codes for checking.
+
+\section{Unsupervised clustering}
+Finally we clustered the fine-tuned MiniLM embeddings without labels: UMAP reduces them to 10 dimensions,
+HDBSCAN groups dense regions (leaving outliers as noise), and each cluster is named by its most distinctive
+words. We embedded the description alone, so that products group by what they are. An interactive map
+(\texttt{outputs/clusters/clusters.html}) shows all codes.
+
+The 259 clusters are coherent, for example integrated circuits and memories, data-processing units, cables
+and connectors, or rare-earth metals. We call a cluster an AI region when at least 3 of its codes carry an
+Opus label (v5) and at least half of those are AI-related. The 11 AI regions hold 119 of the 221 labelled AI
+codes, and their 265 unlabelled codes form a shortlist of candidates, 48 of them in HS6 groups Waugh rated
+High. It contains clear misses such as D-RAMs and processing units, but also word-driven errors such as
+explosive safety fuses next to electrical fuses. Clustering complements the classifiers; it does not replace
+labelling.
+
+\section{Conclusions}
+\begin{itemize}
+  \item Oversampling with Waugh's ratings is the largest single improvement; the weights keep estimates unbiased.
+  \item Codebook v5 balances a defensible list with enough examples; v6 is cleaner but halves the positives.
+  \item BGE-base is the best general classifier; fine-tuning lifts core-AI F1, at a cost in category F1 for BGE.
+  \item Next steps: label all 9,793 codes with Opus (about \$22), use classifiers and clusters to prioritise
+        checks, test codebook v7.
+\end{itemize}
+\textit{Limitations: all scores measure agreement with Opus labels, not ground truth.}
+
+\end{document}
