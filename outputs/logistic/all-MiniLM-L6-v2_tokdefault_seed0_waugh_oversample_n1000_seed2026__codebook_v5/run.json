@@ -1,0 +1,18 @@
+{
+ "mode": "evaluate",
+ "embeddings": "outputs/embeddings/all-MiniLM-L6-v2_tokdefault",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "max_tokens": 256,
+ "dimension": 384,
+ "reference_file": "outputs/labels/waugh_oversample_n1000_seed2026__codebook_v5/labels.csv",
+ "reference_sha256": "3cd7f08fbb85",
+ "reference_codes": 1000,
+ "seed": 0,
+ "n_folds": 5,
+ "versions": {
+  "sklearn": "1.9.1",
+  "sentence_transformers": "6.3.0",
+  "torch": "2.15.0"
+ },
+ "date": "2026-12-10T01:32:31"
+}
