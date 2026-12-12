@@ -8,6 +8,7 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{array}
+\usepackage{float}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
@@ -15,6 +16,12 @@
 \setlist{nosep, leftmargin=*}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlength{\intextsep}{6pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
 
 % significance markers used in the tables
 \newcommand{\sig}{\textsuperscript{*}}
@@ -23,7 +30,7 @@
 \title{AI-related goods in EU trade: results}
 \author{Sanem Sarioglu, Ozan Erdal, Ana Zaric\\[2pt]
   \small ML4Science project, CS-433. Supervisor: Angelo Cuzzola, STIP lab, EPFL}
-\date{Status of 11 December 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -80,7 +87,8 @@ oversampled sample with three strata: 40\% from HS6 groups that Waugh (2026)~\ci
 30\% from the other codes of chapters 84, 85 and 90 (where AI goods Waugh missed would be), and 30\% from
 the rest. This sample holds 127 to 212 AI codes and 19 core-AI codes. Every code carries a weight (codes in
 its stratum divided by codes drawn), so totals can still be estimated for all 9,793 codes. Waugh's ratings
-are never used as labels.
+are never used as labels. Two further samples, drawn from our own classifiers' predictions, did not train
+better models (Appendix~\ref{app:resample}) but add training data for the final model (Section~\ref{sec:final}).
 
 \section{Reference labels and codebooks}
 Opus (\texttt{claude-opus-5-5}, medium effort) labelled every sampled code under each codebook from its CN8
@@ -96,7 +104,7 @@ The three codebooks build on each other, so each step tests one kind of change:
   \item \textbf{v6:} v5 with closed lists of AI-related goods, and ``if in doubt, None''.
 \end{itemize}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Opus labels per codebook. Core AI = Major or Dedicated; the estimate for all codes uses the random sample.}
 \begin{tabular}{l>{\centering\arraybackslash}p{2.3cm}>{\centering\arraybackslash}p{2.3cm}>{\centering\arraybackslash}p{3.2cm}>{\centering\arraybackslash}p{2.8cm}}
@@ -156,7 +164,7 @@ sample but an F1 of zero. Three F1 scores answer three questions:
 \sig\ marks a significant difference from plain MiniLM, \vsbge\ one between fine-tuned BGE and BGE-base
 (paired bootstrap over HS4 headings, 95\%).
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{AI vs not-AI F1 (AI = any label other than Not AI-related)}
 \begin{tabular}{lcccccc}
@@ -173,7 +181,7 @@ Fine-tuned BGE    & 0.52 & 0.47 & 0.46 & 0.73 & 0.70 & \textbf{0.59}\sig \\
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Core-AI F1 (Major or Dedicated)}
 \begin{tabular}{lcccccc}
@@ -190,7 +198,7 @@ Fine-tuned BGE    & 0.12 & 0.17 & 0.20 & 0.49 & 0.52 & \textbf{0.60}\sig \\
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Category macro F1}
 \begin{tabular}{lcccccc}
@@ -209,8 +217,11 @@ Fine-tuned BGE    & 0.35 & 0.34 & 0.34 & 0.51 & 0.51\vsbge & 0.47\vsbge \\
 
 \textbf{What the tables show:}
 \begin{itemize}
-  \item \textbf{Oversampling matters more than the model.} Every score is higher with 127 to 212 AI examples
-        than with 29 to 60; the random-sample results (6 core-AI codes) are too uncertain to rank models.
+  \item \textbf{Oversampling helps, but less than the tables suggest.} Each column group is scored on its own
+        sample, so the random and oversampled columns are not directly comparable. Tested on a common set of
+        3,100 labelled codes, models trained on the oversample gain about 0.15 core-AI F1 and 0.08 category
+        macro F1 over models trained on the random sample, and almost nothing in AI vs not-AI F1
+        (Appendix~\ref{app:resample}). The random-sample results (6 core-AI codes) are too uncertain to rank models.
   \item \textbf{BGE-base is best at finding AI codes and placing them in a category.} It reaches the highest
         AI vs not-AI F1 (0.73 under v5) and category macro F1 (0.58), significantly above plain MiniLM under
         v5 and v6. It costs a five times larger model and six times slower embedding.
@@ -228,6 +239,31 @@ Fine-tuned BGE    & 0.35 & 0.34 & 0.34 & 0.51 & 0.51\vsbge & 0.47\vsbge \\
 \end{itemize}
 The classifiers cannot yet replace the LLM: the best one misses a fifth of the AI codes and flags one
 non-AI code for every two AI codes it finds. They are best used to rank codes for checking.
+
+\section{Final evaluation on held-out codes}\label{sec:final}
+Every score above guided a choice (model, codebook, sample), so it is optimistic. For a final score we froze
+one set-up, BGE-base with codebook v5 trained on all 3,100 labelled codes, and drew a test sample that no
+model or choice had seen: 900 codes never labelled before (all 118 remaining codes in Waugh-flagged HS6 groups,
+391 from chapters 84, 85 and 90, 391 from the rest), labelled by Opus and scored once.
+
+\begin{table}[H]
+\centering
+\caption{Final scores on 900 held-out codes (95\% bootstrap intervals over HS4 headings). Weighted: estimate
+for all 6,693 codes not labelled before.}
+\begin{tabular}{lcc}
+\toprule
+ & As drawn & Weighted \\
+\midrule
+AI vs not-AI F1   & 0.67 [0.54, 0.76] & 0.63 [0.40, 0.80] \\
+Category macro F1 & 0.61 [0.47, 0.71] & 0.71 [0.45, 0.79] \\
+Exact label       & 0.94 [0.92, 0.96] & 0.98 [0.97, 0.99] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the 54 held-out codes Opus calls AI-related, the model finds 44; it also flags 34 others, mostly borderline
+parts (printer parts, optical filters). Core-AI F1 cannot be estimated: the earlier samples took almost all
+core-AI codes, and only 3 remain in the test sample.
 
 \section{Unsupervised clustering}
 Finally we clustered the fine-tuned MiniLM embeddings without labels: UMAP reduces them to 10 dimensions,
@@ -247,34 +283,20 @@ labelling.
 \textbf{The reference labels are stable.} The two samples share 110 codes, so Opus labelled each of them
 twice with the same codebook, in separate batches. The labels are identical for 110 of 110 codes under v3,
 108 under v5 and 109 under v6. The only core-AI disagreement is computer systems (84714900), Dedicated in one
-run and Major in the other, which is why v7 drops the value rule for Dedicated. All 6,000 Opus answers were
-valid, and every raw response is stored, since Opus cannot be rerun identically.
+run and Major in the other, which is why v7 drops the value rule for Dedicated. Across all four samples, 98\%
+to 99\% of the 747 codes labelled more than once get identical labels (Appendix~\ref{app:consistency}). All
+Opus answers were valid, and every raw response is stored, since Opus cannot be rerun identically.
 
-\textbf{The core-AI list does not depend on the codebook.} The same 19 codes are core AI under v3, v5 and v6;
-the codebooks only move codes between Minor and None.
-
-\textbf{The scores are not inflated by near-duplicates.} Cross-validation holds out whole 4-digit headings,
-so neighbouring codes with near-identical descriptions (for example two sizes of DRAM) never sit in both
-training and test. Model differences are tested with a paired bootstrap over HS4 headings, so a difference
-counts only if it holds across product families.
-
-\textbf{The conclusions hold across all 24 runs} (2 samples $\times$ 3 codebooks $\times$ 4 models).
-Oversampling raises every score for every model and codebook. Fine-tuning raises core-AI F1 on the
-oversample under all three codebooks for both models; for MiniLM the gain is always significant and costs
-nothing elsewhere, for BGE it costs category macro F1.
-
-\textbf{Dimensionality reduction does not change the picture.} Reducing the embeddings with PCA (fitted on
-the training folds only) never improved the scores consistently and, on the random sample, hurt BGE at 16
-or 32 dimensions, so we
-keep the full 384 and 768 dimensions.
-
-\textbf{Categories.} Category 6 (AI-embedded products) has only 1 to 3 examples per sample, too few to learn.
-We propose that the next Opus run oversample its headings (computers 8471, phones 8517, industrial robots 8479,
-unmanned aircraft 8806) so that every category has enough examples.
+\textbf{The model conclusions hold across runs.} Since folds hold out whole HS4 headings, near-identical
+neighbours (two sizes of DRAM) never inflate the scores, and the paired bootstrap counts a difference only if
+it holds across product families. Fine-tuning raises core-AI F1 on the oversample under all three codebooks
+for both models; for BGE it costs category macro F1. PCA and the sparse category 6: Appendix~\ref{app:other}.
 
 \section{Conclusions}
 \begin{itemize}
-  \item Oversampling with Waugh's ratings is the largest single improvement; the weights keep estimates unbiased.
+  \item On unseen codes the final classifier reaches an AI vs not-AI F1 of 0.67 and a category macro F1 of 0.61.
+  \item Oversampling with Waugh's ratings improves core-AI and category F1; the weights keep estimates unbiased.
+        Oversampling from our own predictions did not improve further.
   \item Codebook v5 balances a defensible list with enough examples; v6 is cleaner but halves the positives.
         Their value-based Dedicated rule is not reproducible, which codebook v7 fixes.
   \item BGE-base is the best general classifier; fine-tuning lifts core-AI F1, at a cost in category F1 for BGE.
@@ -288,5 +310,123 @@ unmanned aircraft 8806) so that every category has enough examples.
 \bibitem{waugh2026} M.~E. Waugh. Trade in AI-related products. \emph{Federal Reserve Bank of Minneapolis
   Quarterly Review}, 46(1), 2026. \url{https://doi.org/10.21034/qr.4612}
 \end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+\subsection{Model-based resampling and a common test set}\label{app:resample}
+\textbf{Idea.} The Waugh-oversampled sample uses Waugh's ratings to find likely AI codes. We tried using our
+own classifiers instead: for the best set-up of each F1 table we labelled all 9,793 codes and drew 1,000 codes
+with the same 40/30/30 design, the 40\% stratum now coming from the predictions.
+\begin{itemize}
+  \item \textbf{Sample A (AI vs not-AI and category).} Tables~2 and~4 share the same best set-up (BGE-base,
+        oversampled sample, v5), so they share one sample: 400 of the 673 codes it predicts AI-related, 300 of
+        the 1,274 other codes of chapters 84, 85 and 90, and 300 of the remaining 7,846.
+  \item \textbf{Sample B (core AI).} The best set-up of Table~3 (fine-tuned BGE, oversampled, v6) predicts
+        only 60 core-AI codes, so the 40\% stratum is drawn from the 800 codes with the highest predicted
+        core-AI probability (at least 0.003); then 300 + 300 as above.
+\end{itemize}
+Codes already labelled could be drawn again (A and B share 222 codes; 1,210 of their codes are new). Opus
+labelled both samples under v3, v5 and v6 with the same settings as before. Opus found 74 to 252 AI-related
+codes per sample but only 14 to 17 core-AI codes, fewer than the 19 of the Waugh-oversampled sample.
+
+\textbf{A fair comparison of samples.} Cross-validation within a sample scores each sample on its own codes,
+so samples with more borderline codes look worse. We therefore built one common test set: all 3,100 codes
+labelled in any of the four samples (one label per code), split into 5 folds by HS4 heading. In each fold,
+each sample's heads are trained on that sample's codes from the other headings and predict the held-out
+headings, so every sample is scored on exactly the same codes. Table~\ref{tab:common} gives the best of the
+four models for each sample, Table~\ref{tab:common5} every model under v5.
+
+\begin{table}[H]
+\centering\small
+\caption{Common test set (3,100 codes; 364 to 404 AI-related and 32 to 34 core-AI codes depending on the
+codebook): F1 of the best of the four models, by training sample.}\label{tab:common}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{AI vs not-AI F1} & \multicolumn{3}{c}{Core-AI F1} & \multicolumn{3}{c}{Category macro F1} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Training sample & v3 & v5 & v6 & v3 & v5 & v6 & v3 & v5 & v6 \\
+\midrule
+Random                 & 0.57 & \textbf{0.59} & 0.44 & 0.26 & 0.21 & 0.26 & 0.40 & 0.40 & 0.36 \\
+Waugh-oversampled      & \textbf{0.61} & 0.58 & 0.48 & \textbf{0.39} & \textbf{0.39} & 0.41 & 0.48 & \textbf{0.46} & \textbf{0.44} \\
+A: BGE-base, AI        & 0.60 & \textbf{0.59} & \textbf{0.50} & 0.38 & 0.36 & 0.41 & \textbf{0.49} & \textbf{0.46} & \textbf{0.44} \\
+B: fine-tuned BGE, core & 0.55 & 0.55 & 0.40 & 0.38 & 0.33 & \textbf{0.42} & 0.42 & 0.40 & 0.37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Common test set, codebook v5: F1 of every model by training sample
+(R = random, W = Waugh-oversampled, A and B as above).}\label{tab:common5}
+\begin{tabular}{lcccccccccccc}
+\toprule
+ & \multicolumn{4}{c}{AI vs not-AI F1} & \multicolumn{4}{c}{Core-AI F1} & \multicolumn{4}{c}{Category macro F1} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Model & R & W & A & B & R & W & A & B & R & W & A & B \\
+\midrule
+Plain MiniLM      & 0.53 & 0.51 & 0.51 & 0.50 & 0.12 & 0.24 & 0.20 & 0.21 & 0.37 & 0.40 & 0.41 & 0.38 \\
+Fine-tuned MiniLM & 0.51 & 0.54 & 0.53 & 0.51 & 0.17 & 0.37 & 0.35 & 0.17 & 0.37 & 0.46 & 0.43 & 0.40 \\
+BGE-base          & 0.51 & 0.58 & 0.55 & 0.47 & 0.20 & 0.29 & 0.34 & 0.32 & 0.40 & 0.46 & 0.42 & 0.39 \\
+Fine-tuned BGE    & 0.59 & 0.58 & 0.59 & 0.55 & 0.21 & 0.39 & 0.36 & 0.33 & 0.40 & 0.45 & 0.46 & 0.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Results.} Oversampling with Waugh's ratings beats the random sample on core-AI F1 (+0.13 to +0.18) and
+category macro F1 (+0.06 to +0.08), but hardly on AI vs not-AI F1 ($-0.01$ to +0.04), smaller gains than the
+within-sample tables of Section~5 suggest. Sample A ties with the Waugh-oversampled sample (differences of at
+most 0.03); sample B is worse on almost every score. The resampling did not help because (i) few new core-AI
+codes exist to be found, (ii) the classifiers that drew the samples were trained on the Waugh-oversampled
+labels, so they flag codes similar to those already labelled, and (iii) the new samples hold more borderline
+codes, which are hard to learn from. Their labels are still useful as extra training data: the final model of
+Section~\ref{sec:final} is trained on all four samples.
+
+\subsection{Consistency of the Opus labels}\label{app:consistency}
+Overlapping samples mean that 747 codes were labelled two or more times with the same codebook, in separate
+batches. The labels are identical for 735 of them under v3 (98.4\%), 738 under v5 (98.8\%) and 737 under v6
+(98.7\%). No code moves in or out of core AI under v3 or v5; under v6 three codes do (37079090, 84735020,
+85423990). Since Opus cannot be rerun identically, all raw responses are stored with the labels.
+
+\subsection{Other experiments}\label{app:other}
+\textbf{Dimensionality reduction.} Reducing the embeddings with PCA (fitted on the training folds only) never
+improved the scores consistently and, on the random sample, hurt BGE at 16 or 32 dimensions, so we keep the
+full 384 and 768 dimensions.
+
+\textbf{Category 6.} Category 6 (AI-embedded products) has only 1 to 3 examples per sample, too few to learn,
+and is never predicted, which costs every category macro F1 about 0.14. A next Opus run should oversample its
+headings (computers 8471, phones 8517, industrial robots 8479, unmanned aircraft 8806).
+
+\subsection{Reproducibility}\label{app:repro}
+All steps are scripts in \texttt{scripts/} of the repository, run from its root; the README lists every
+command. Python packages are in \texttt{scripts/requirements.txt}; Opus labelling needs an Anthropic API key.
+{\raggedright
+\begin{itemize}
+  \item \textbf{Sample:} \texttt{sample\_random.py}, \texttt{sample\_waugh\_oversample.py} (seed 2026; with
+        \texttt{-{}-exclude} and \texttt{-{}-take-all-flagged} for the held-out sample), \texttt{sample\_model\_oversample.py}
+        (samples A and B). Samples are in \texttt{outputs/samples/}.
+  \item \textbf{Label:} \texttt{label\_opus.py} (one sample, one codebook) and \texttt{run\_opus\_all.py}
+        (all combinations), Batch API, \texttt{claude-opus-5-5}, medium effort. Codebooks are
+        \texttt{scripts/codebook\_v*.md}; labels and raw responses are in \texttt{outputs/labels/}.
+  \item \textbf{Embed:} \texttt{finetune\_minilm.py} (fine-tuning, also for BGE with \texttt{-{}-base-model}) and
+        \texttt{embed\_codes.py}. Embeddings are in \texttt{outputs/embeddings/}.
+  \item \textbf{Classify:} \texttt{train\_logistic.py} (cross-validation or labelling all codes),
+        \texttt{compare\_samples\_common\_test.py} (Appendix~\ref{app:resample}) and \texttt{final\_eval.py}
+        (Section~\ref{sec:final}). Results are in \texttt{outputs/logistic/}, \texttt{outputs/common\_test/}
+        and \texttt{outputs/final\_eval/}.
+  \item \textbf{Cluster:} \texttt{cluster\_codes.py}; results and the interactive map are in \texttt{outputs/clusters/}.
+\end{itemize}
+\par}
+Seeds are fixed throughout. Opus answers vary slightly between runs (Appendix~\ref{app:consistency}), so
+the stored labels, not a rerun, reproduce our numbers exactly.
+
+\subsection{Use of AI tools}\label{app:ai}
+Claude Opus (\texttt{claude-opus-5-5}, Anthropic) produced the reference labels, as described in Section~3;
+this is part of the method. We also used Claude (via Claude Code) as a coding and writing assistant: to write
+and debug the scripts, run the experiments and draft parts of this report. All design choices, results and
+text were checked by the team.
 
 \end{document}
