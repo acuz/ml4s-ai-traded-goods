@@ -20,7 +20,7 @@ The starting point is Waugh (2026), who labelled US 10-digit codes by their rele
 centres; we use his ratings only to decide which codes to sample. The data sources are described in
 [data/README.md](data/README.md).
 
-Report: [report/report.pdf](report/report.pdf) (source: [report/11_dec_final.tex](report/11_dec_final.tex)).
+Report: [report/report.pdf](report/report.pdf) (source: [report/final_report_ieee.tex](report/final_report_ieee.tex), course template).
 
 ## Pipeline
 
