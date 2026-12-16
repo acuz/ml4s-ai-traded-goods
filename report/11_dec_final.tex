@@ -2,7 +2,7 @@
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=2.2cm]{geometry}
+\usepackage[margin=2.0cm]{geometry}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{booktabs}
@@ -11,6 +11,7 @@
 \usepackage{float}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
+\usepackage{multicol}
 \usetikzlibrary{positioning,arrows.meta}
 
 \setlist{nosep, leftmargin=*}
@@ -27,7 +28,7 @@
 \newcommand{\sig}{\textsuperscript{*}}
 \newcommand{\vsbge}{\textsuperscript{\textdagger}}
 
-\title{AI-related goods in EU trade: results}
+\title{Classifying AI-related goods in EU trade with LLM labels and sentence embeddings}
 \author{Sanem Sarioglu, Ozan Erdal, Ana Zaric\\[2pt]
   \small ML4Science project, CS-433. Supervisor: Angelo Cuzzola, STIP lab, EPFL}
 \date{December 2026}
@@ -35,18 +36,26 @@
 \begin{document}
 \maketitle
 
-\section{Goal and pipeline}
-We want to know which of the 9,793 EU product codes (CN8, valid on 1 January 2026) are AI-related goods.
-Each code gets a category (1 to 7, where 7 is Not AI-related) and a level (None, Minor, Major, Dedicated).
-Major and Dedicated together form ``core AI''. No official list exists, so we build one in five steps,
-each a script in the repository:
-\begin{enumerate}
-  \item \textbf{Sample} 1,000 codes, once at random and once with oversampling of likely AI codes.
-  \item \textbf{Label} each sample with Claude Opus, following a written codebook (three versions).
-  \item \textbf{Embed} the text of all 9,793 codes with a sentence-embedding model (four models).
-  \item \textbf{Classify} all codes with two logistic regressions trained on the 1,000 labelled codes.
-  \item \textbf{Cluster} the embeddings without labels to find missed AI codes.
-\end{enumerate}
+\begin{abstract}
+\noindent Which traded goods embed or enable AI? No official list exists. We label the 9,793 product codes
+of the EU Combined Nomenclature with a category and an AI level. Claude Opus labels samples of codes
+following a written codebook, logistic regressions on sentence embeddings extend these labels to all codes,
+and unsupervised clustering looks for AI codes both missed. Oversampling likely AI codes with Waugh's US
+ratings and a retrieval-trained embedding model (BGE-base) work best. On 900 held-out codes, the final
+classifier reaches an AI-related F1 of 0.67 and a category macro F1 of 0.61 against the Opus labels.
+\end{abstract}
+
+\section{Introduction}
+AI hardware has become a target of trade policy, for example through export controls on advanced chips,
+but trade statistics record goods by product code, and no classification says which codes are AI-related.
+Waugh (2026)~\cite{waugh2026} rated US 10-digit codes by their relevance to AI data centres. We build such a
+list for the 9,793 EU product codes (CN8, valid on 1 January 2026~\cite{eurostatcn}) with a finer scheme:
+each code gets a category (1 to 7, where 7 is Not AI-related) and a level (None, Minor, Major, Dedicated);
+Major and Dedicated together form ``core AI''. An LLM labels samples of codes, cheap classifiers extend the
+labels to all codes, and clustering looks for codes both missed (Figure~\ref{fig:pipeline}). We contribute
+(i) reference labels for 3,100 codes under three codebooks, with every raw answer stored; (ii) a comparison
+of four embedding models on unseen product families; (iii) a final score on 900 codes held out from every
+choice; and (iv) a shortlist of candidate AI codes from clustering.
 
 \begin{figure}[h]
 \centering
@@ -60,7 +69,7 @@ each a script in the repository:
   \node[data] (cn) {9,793 CN8 codes\\(Eurostat)};
   \node[stage, right=of cn] (sample) {\textbf{1 Sample}\\1,000 codes:\\random, oversampled};
   \node[stage, right=of sample] (label) {\textbf{2 Label}\\Opus + codebook\\(v3, v5, v6)};
-  \node[stage, right=of label] (classify) {\textbf{4 Classify}\\2 logistic regr.\\HS4-grouped CV};
+  \node[stage, right=of label] (classify) {\textbf{4 Classify}\\2 logistic regr.\\on labelled codes};
   \node[data, right=of classify] (out) {Category + level\\for every code};
   \node[stage, below=10mm of label] (embed) {\textbf{3 Embed}\\MiniLM, BGE\\(plain, fine-tuned)};
   \node[stage, right=of embed] (cluster) {\textbf{5 Cluster}\\UMAP + HDBSCAN\\AI regions};
@@ -77,7 +86,7 @@ each a script in the repository:
   \draw[arr] (embed.north east) -- node[right, font=\scriptsize, pos=0.4]{vectors} (classify.south west);
   \draw[arr] (embed) -- (cluster);
 \end{tikzpicture}
-\caption{Pipeline. Grey boxes are steps; the script that runs each step is printed next to it.}
+\caption{Pipeline. Grey boxes are steps; the script that runs each step is printed next to it.}\label{fig:pipeline}
 \end{figure}
 
 \section{Sampling: random and Waugh-oversampled}
@@ -91,9 +100,10 @@ are never used as labels. Two further samples, drawn from our own classifiers' p
 better models (Appendix~\ref{app:resample}) but add training data for the final model (Section~\ref{sec:final}).
 
 \section{Reference labels and codebooks}
-Opus (\texttt{claude-opus-5-5}, medium effort) labelled every sampled code under each codebook from its CN8
-code and description, answering in a fixed JSON format with a label and a reason. All 6,000 batch requests
-returned valid labels, for about \$13.
+Opus (\texttt{claude-opus-5-5}, medium effort~\cite{anthropic2026}) labelled every sampled code under each
+codebook from its CN8 code and description, answering in a fixed JSON format with a label and a reason. All
+12,900 batch requests (this section, Section~\ref{sec:final} and Appendix~\ref{app:resample}) returned valid
+labels, for about \$28 in total.
 
 The three codebooks build on each other, so each step tests one kind of change:
 \begin{itemize}
@@ -129,28 +139,32 @@ decides how wide the Minor fringe is.
 of what share of a code's traded value is AI hardware, a share no statistic reports. The guess is unstable:
 computer systems (84714900) are Dedicated in one sample and Major in the other under v5, and the reverse under
 v6, and multichip processors (85423119) are Dedicated while other processors (85423190) stay Major. It is
-the only core-AI label that changes between repeated runs (Section~\ref{sec:robust}). Codebook v7 keeps v6 and
-restores v3's rule: Dedicated only when the description itself names AI hardware. Core AI is Major or
-Dedicated, so this changes no core-AI total.
+the only core-AI label that changes between repeated runs (Appendix~\ref{app:consistency}). Codebook v7, proposed
+but not yet run, keeps v6 and restores v3's rule: Dedicated only when the description itself names AI
+hardware. Core AI is Major or Dedicated, so this changes no core-AI total. Otherwise the labels are stable:
+of the 747 codes Opus labelled more than once with the same codebook, in separate batches, 98\% to 99\% get
+identical labels. Every raw response is stored, since Opus cannot be rerun identically.
 
 \section{Embedding models}
 \begin{itemize}
-  \item \textbf{all-MiniLM-L6-v2 (plain):} small (22 million parameters, 384 dimensions), embeds all codes in
-        20 seconds on a laptop. Our baseline.
+  \item \textbf{all-MiniLM-L6-v2 (plain)~\cite{wang2020minilm,reimers2019}:} small (22M parameters, 384
+        dimensions); embeds all codes in 20 seconds on a laptop. Our baseline.
   \item \textbf{MiniLM fine-tuned on an AI-hardware corpus:} the same model, trained for 8 more minutes to
-        match the titles and passages of 16,179 Wikipedia, arXiv and OpenAlex texts about chips, chip
-        production and data centres. It uses no labels, so it cannot leak the evaluation targets.
-  \item \textbf{bge-base-en-v1.5:} a larger general model (109 million parameters, 768 dimensions, 512-token
-        limit), trained for retrieval. It embeds all codes in 2 minutes.
-  \item \textbf{BGE fine-tuned on the same corpus:} the same pairs, in batches of 16 instead of 32 and with
-        texts cut at 192 tokens to fit in 16\,GB of memory (29 minutes).
+        match the titles and passages (multiple negatives ranking loss~\cite{henderson2017}) of 16,179
+        Wikipedia, arXiv and OpenAlex~\cite{corpus,priem2022} texts about chips, chip production and data
+        centres. It uses no labels, so it cannot leak the evaluation targets.
+  \item \textbf{bge-base-en-v1.5~\cite{xiao2023}:} a larger model trained for retrieval (109M parameters,
+        768 dimensions); 2 minutes for all codes.
+  \item \textbf{BGE fine-tuned on the same corpus:} batches of 16 and texts cut at 192 tokens to fit in
+        16\,GB of memory (29 minutes).
 \end{itemize}
 Each model embeds the same text for every code (code, description and parent headings).
 
 \section{Logistic regression results}
 \textbf{Set-up.} Two multinomial logistic regressions sit on top of the embeddings: one predicts the
 category, one the level, and each code receives the valid category-level pair with the highest combined
-probability. Classes are weighted by inverse frequency.
+probability. Classes are weighted by inverse frequency, and the regularisation strength is chosen by
+inner grouped cross-validation (scikit-learn~\cite{pedregosa2011}).
 
 \textbf{Evaluation.} Five-fold cross-validation in which each fold holds out whole 4-digit HS headings, so
 that near-identical neighbours never sit on both sides of a split. We report F1 scores, not accuracy: 80\% to
@@ -224,21 +238,18 @@ Fine-tuned BGE    & 0.35 & 0.34 & 0.34 & 0.51 & 0.51\vsbge & 0.47\vsbge \\
         (Appendix~\ref{app:resample}). The random-sample results (6 core-AI codes) are too uncertain to rank models.
   \item \textbf{BGE-base is best at finding AI codes and placing them in a category.} It reaches the highest
         AI vs not-AI F1 (0.73 under v5) and category macro F1 (0.58), significantly above plain MiniLM under
-        v5 and v6. It costs a five times larger model and six times slower embedding.
-  \item \textbf{Fine-tuned MiniLM is best at finding core AI.} Fine-tuning roughly doubles core-AI F1 on the
-        oversampled sample (0.29 to 0.59 under v3), at no extra cost, by separating chips and computers from
-        the Minor fringe. It does not help with AI vs not-AI or categories. Its core-AI scores are higher than
+        v5 and v6, at the cost of a five times larger model; plain MiniLM is the weakest on every score.
+  \item \textbf{Fine-tuned MiniLM is best at finding core AI.} Fine-tuning raises core-AI F1 on the
+        oversampled sample under all three codebooks, for both models; for MiniLM it roughly doubles
+        (0.29 to 0.59 under v3), at no extra cost, by separating chips and computers from the Minor fringe. It does not help with AI vs not-AI or categories. Its core-AI scores are higher than
         BGE-base's but not significantly.
   \item \textbf{Fine-tuned BGE shows the same trade-off.} Core-AI F1 rises (0.47 to 0.60 under oversampled
         v6), but category macro F1 falls significantly below BGE-base (0.58 to 0.51 under v5). The domain
         vocabulary separates core AI from the fringe but blurs the categories.
-  \item \textbf{Plain MiniLM} is a fast baseline and the weakest model on every score.
   \item \textbf{Codebooks.} AI vs not-AI F1 falls under v6 for all models, which leaves fewer and more
         borderline positives; v5 scores best overall. Category 6 has only 1 to 3 examples and is never
-        predicted, which costs every macro F1 about 0.14.
+        predicted, which costs every macro F1 about 0.14 (Appendix~\ref{app:other}, also for PCA).
 \end{itemize}
-The classifiers cannot yet replace the LLM: the best one misses a fifth of the AI codes and flags one
-non-AI code for every two AI codes it finds. They are best used to rank codes for checking.
 
 \section{Final evaluation on held-out codes}\label{sec:final}
 Every score above guided a choice (model, codebook, sample), so it is optimistic. For a final score we froze
@@ -262,13 +273,16 @@ Exact label       & 0.94 [0.92, 0.96] & 0.98 [0.97, 0.99] \\
 \end{table}
 
 Of the 54 held-out codes Opus calls AI-related, the model finds 44; it also flags 34 others, mostly borderline
-parts (printer parts, optical filters). Core-AI F1 cannot be estimated: the earlier samples took almost all
-core-AI codes, and only 3 remain in the test sample.
+parts (printer parts, optical filters). The classifier therefore cannot yet replace the LLM; it is best
+used to rank codes for checking. Core-AI F1 cannot be estimated here: the earlier samples took almost all
+core-AI codes, and only 3 remain in the test sample. A nested cross-validation of the same set-up on the
+3,100 labelled codes, holding out HS4 headings, gives a core-AI F1 of 0.45 [0.21, 0.67] (AI vs not-AI
+0.60, category 0.52).
 
 \section{Unsupervised clustering}
-Finally we clustered the fine-tuned MiniLM embeddings without labels: UMAP reduces them to 10 dimensions,
-HDBSCAN groups dense regions (leaving outliers as noise), and each cluster is named by its most distinctive
-words. We embedded the description alone, so that products group by what they are. An interactive map
+Finally we clustered the fine-tuned MiniLM embeddings without labels: UMAP~\cite{mcinnes2018} reduces
+them to 10 dimensions, HDBSCAN~\cite{campello2013} groups dense regions (leaving outliers as noise), and each
+cluster is named by its most distinctive words (class-based TF-IDF~\cite{grootendorst2022}). We embedded the description alone, so that products group by what they are. An interactive map
 (\texttt{outputs/clusters/clusters.html}) shows all codes.
 
 The 259 clusters are coherent, for example integrated circuits and memories, data-processing units, cables
@@ -279,18 +293,6 @@ High. It contains clear misses such as D-RAMs and processing units, but also wor
 explosive safety fuses next to electrical fuses. Clustering complements the classifiers; it does not replace
 labelling.
 
-\section{Validation and robustness}\label{sec:robust}
-\textbf{The reference labels are stable.} The two samples share 110 codes, so Opus labelled each of them
-twice with the same codebook, in separate batches. The labels are identical for 110 of 110 codes under v3,
-108 under v5 and 109 under v6. The only core-AI disagreement is computer systems (84714900), Dedicated in one
-run and Major in the other, which is why v7 drops the value rule for Dedicated. Across all four samples, 98\%
-to 99\% of the 747 codes labelled more than once get identical labels (Appendix~\ref{app:consistency}). All
-Opus answers were valid, and every raw response is stored, since Opus cannot be rerun identically.
-
-\textbf{The model conclusions hold across runs.} Since folds hold out whole HS4 headings, near-identical
-neighbours (two sizes of DRAM) never inflate the scores, and the paired bootstrap counts a difference only if
-it holds across product families. Fine-tuning raises core-AI F1 on the oversample under all three codebooks
-for both models; for BGE it costs category macro F1. PCA and the sparse category 6: Appendix~\ref{app:other}.
 
 \section{Conclusions}
 \begin{itemize}
@@ -298,18 +300,40 @@ for both models; for BGE it costs category macro F1. PCA and the sparse category
   \item Oversampling with Waugh's ratings improves core-AI and category F1; the weights keep estimates unbiased.
         Oversampling from our own predictions did not improve further.
   \item Codebook v5 balances a defensible list with enough examples; v6 is cleaner but halves the positives.
-        Their value-based Dedicated rule is not reproducible, which codebook v7 fixes.
+        Their value-based Dedicated rule is not reproducible; codebook v7 proposes a fix, still untested.
   \item BGE-base is the best general classifier; fine-tuning lifts core-AI F1, at a cost in category F1 for BGE.
   \item Next steps: label all 9,793 codes with Opus (about \$22), use classifiers and clusters to prioritise
         checks, test codebook v7, oversample AI-embedded products.
 \end{itemize}
 \textit{Limitations: all scores measure agreement with Opus labels, not ground truth.}
 
-\begin{thebibliography}{1}
-\small
+{\footnotesize\setlength{\columnsep}{14pt}\begin{multicols}{2}
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{waugh2026} M.~E. Waugh. Trade in AI-related products. \emph{Federal Reserve Bank of Minneapolis
   Quarterly Review}, 46(1), 2026. \url{https://doi.org/10.21034/qr.4612}
-\end{thebibliography}
+\bibitem{eurostatcn} Eurostat. Comext, Classifications and relations: Combined Nomenclature (CN.txt).
+  Downloaded 9 November 2026.
+\bibitem{anthropic2026} Anthropic. Claude Opus 5.5 (\texttt{claude-opus-5-5}), Message Batches API, 2026.
+\bibitem{wang2020minilm} W.~Wang et al. MiniLM: Deep self-attention distillation for task-agnostic
+  compression of pre-trained transformers. \emph{NeurIPS}, 2020.
+\bibitem{reimers2019} N.~Reimers, I.~Gurevych. Sentence-BERT: Sentence embeddings using Siamese
+  BERT-networks. \emph{EMNLP-IJCNLP}, 2019.
+\bibitem{henderson2017} M.~Henderson et al. Efficient natural language response suggestion for Smart Reply.
+  arXiv:1705.00652, 2017.
+\bibitem{corpus} Wikipedia (CC BY-SA 4.0) and arXiv API abstracts, retrieved November 2026.
+\bibitem{priem2022} J.~Priem, H.~Piwowar, R.~Orr. OpenAlex: A fully-open index of scholarly works, authors,
+  venues, institutions, and concepts. arXiv:2205.01833, 2022.
+\bibitem{xiao2023} S.~Xiao et al. C-Pack: Packaged resources to advance general
+  Chinese embedding. arXiv:2309.07597, 2023.
+\bibitem{pedregosa2011} F.~Pedregosa et al. Scikit-learn: Machine learning in Python. \emph{JMLR},
+  12:2825--2830, 2011.
+\bibitem{mcinnes2018} L.~McInnes, J.~Healy, J.~Melville. UMAP: Uniform manifold approximation and projection
+  for dimension reduction. arXiv:1802.03426, 2018.
+\bibitem{campello2013} R.~J.~G.~B. Campello et al. Density-based clustering based on
+  hierarchical density estimates. \emph{PAKDD}, 2013.
+\bibitem{grootendorst2022} M.~Grootendorst. BERTopic: Neural topic modeling with a class-based TF-IDF
+  procedure. arXiv:2203.05794, 2022.
+\end{thebibliography}\end{multicols}}
 
 \clearpage
 \appendix
@@ -414,9 +438,9 @@ command. Python packages are in \texttt{scripts/requirements.txt}; Opus labellin
   \item \textbf{Embed:} \texttt{finetune\_minilm.py} (fine-tuning, also for BGE with \texttt{-{}-base-model}) and
         \texttt{embed\_codes.py}. Embeddings are in \texttt{outputs/embeddings/}.
   \item \textbf{Classify:} \texttt{train\_logistic.py} (cross-validation or labelling all codes),
-        \texttt{compare\_samples\_common\_test.py} (Appendix~\ref{app:resample}) and \texttt{final\_eval.py}
-        (Section~\ref{sec:final}). Results are in \texttt{outputs/logistic/}, \texttt{outputs/common\_test/}
-        and \texttt{outputs/final\_eval/}.
+        \texttt{compare\_samples\_common\_test.py} (Appendix~\ref{app:resample}), \texttt{final\_eval.py} and
+        \texttt{pooled\_cv.py} (Section~\ref{sec:final}). Results are in \texttt{outputs/logistic/},
+        \texttt{outputs/common\_test/}, \texttt{outputs/final\_eval/} and \texttt{outputs/pooled\_cv/}.
   \item \textbf{Cluster:} \texttt{cluster\_codes.py}; results and the interactive map are in \texttt{outputs/clusters/}.
 \end{itemize}
 \par}

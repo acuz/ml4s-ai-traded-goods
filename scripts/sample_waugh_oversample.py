@@ -24,6 +24,8 @@ The output is a CSV with one row per sampled code:
 Usage (from the repository root):
     python scripts/sample_waugh_oversample.py                  # 1000 codes
     python scripts/sample_waugh_oversample.py --n 500 --seed 7
+    python scripts/sample_waugh_oversample.py --exclude outputs/samples/*.csv --out outputs/samples/holdout.csv
+                                           # held-out test sample: only codes in none of the listed samples
 """
 import argparse
 from datetime import date
@@ -50,12 +52,12 @@ def flagged_hs6(waugh_files: list[Path]) -> set[str]:
     return set(hs10[waugh.relevance.str.strip() == WAUGH_FLAG].str[:6])
 
 
-def split_n(n: int) -> dict[str, int]:
+def split_n(n: int, shares: dict[str, float] = SHARES) -> dict[str, int]:
     """Codes per stratum: n times each share, rounded so that the counts add up to n
     (largest remainder; ties go to the stratum listed first)."""
-    exact = {s: n * share for s, share in SHARES.items()}
+    exact = {s: n * share for s, share in shares.items()}
     counts = {s: int(x) for s, x in exact.items()}
-    by_remainder = sorted(SHARES, key=lambda s: exact[s] - counts[s], reverse=True)
+    by_remainder = sorted(shares, key=lambda s: exact[s] - counts[s], reverse=True)
     for s in by_remainder[: n - sum(counts.values())]:
         counts[s] += 1
     return counts
@@ -70,11 +72,20 @@ def main() -> None:
     parser.add_argument("--cn-file", type=Path, default=DEFAULT_CN_FILE, help="Eurostat CN.txt")
     parser.add_argument("--waugh-files", type=Path, nargs="+", default=DEFAULT_WAUGH_FILES,
                         help="Waugh's classification CSVs (default: the import and export files in data/waugh)")
+    parser.add_argument("--exclude", type=Path, nargs="+", default=[],
+                        help="CSV files with a cn8 column (e.g. earlier samples); their codes are never drawn")
+    parser.add_argument("--take-all-flagged", action="store_true",
+                        help="draw every code of W_waugh_flagged and split the rest of --n over the other strata "
+                             "in their usual proportions (for when W is smaller than its 40%% share)")
     parser.add_argument("--out", type=Path, default=None,
                         help="output CSV (default outputs/samples/waugh_oversample_n<N>_seed<SEED>.csv)")
     args = parser.parse_args()
 
     codes = load_cn8(args.cn_file, args.valid_on)
+    if args.exclude:
+        excluded = set().union(*(set(pd.read_csv(f, dtype=str).cn8.str.zfill(8)) for f in args.exclude))
+        codes = codes[~codes.cn8.isin(excluded)].reset_index(drop=True)
+        print(f"excluded {len(excluded):,} codes listed in {len(args.exclude)} files; {len(codes):,} codes left")
     flagged = flagged_hs6(args.waugh_files)
     codes["stratum"] = "R_rest"
     codes.loc[codes.cn8.str[:2].isin(CHAPTERS_H), "stratum"] = "H_ch84_85_90_other"
@@ -83,7 +94,13 @@ def main() -> None:
 
     if args.n < 1:
         parser.error("--n must be at least 1")
-    wanted = split_n(args.n)
+    if args.take_all_flagged:
+        n_w = int(in_stratum.get("W_waugh_flagged", 0))
+        others = {k: v for k, v in SHARES.items() if k != "W_waugh_flagged"}
+        rest = split_n(args.n - n_w, {k: v / sum(others.values()) for k, v in others.items()})
+        wanted = {"W_waugh_flagged": n_w, **rest}
+    else:
+        wanted = split_n(args.n)
     too_small = {s: (k, int(in_stratum.get(s, 0))) for s, k in wanted.items() if k > in_stratum.get(s, 0)}
     if too_small:
         detail = ", ".join(f"{s} needs {k} but has {have}" for s, (k, have) in too_small.items())

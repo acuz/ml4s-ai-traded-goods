@@ -17,10 +17,8 @@ from sklearn.model_selection import StratifiedGroupKFold
 ## Constant part
 
 
-REPO = Path("..").resolve()
+REPO = Path(__file__).resolve().parent.parent
 CN_FILE = REPO / "data" / "eurostat" / "CN.txt"
-REF_DIR = Path("../notebooks/outputs") / "reference"                # notebook 03's files (read only)
-REF_FILE = "ml4s-ai-traded-goods/notebooks/outputs/reference/reference_labels.csv"
 LABELS_FILE = "minilm_labels.csv"
 
 VALID_ON = date(2026, 1, 1)                            # the 9,793 CN8 codes valid on this date
@@ -98,7 +96,7 @@ def product_text(row) -> str:
 def load_code(cn_path: Path, valid_on: date)-> pd.DataFrame:
     codes, parents= load_cn(cn_path, valid_on)
     codes["parents"]= codes.cn8.map(lambda x: parent_path(x, parents))
-    codes["hs4"]= codes.cn8[:4]
+    codes["hs4"]= codes.cn8.str[:4]
     codes["text"] = [product_text(r) for r in codes.itertuples()]
     return codes
 
@@ -227,6 +225,7 @@ def score(df: pd.DataFrame) -> dict:
     q_level = df.q_level.fillna(df.level.map(worst))
     return {
         "exact label": (df.q_label == df.label).mean(),
+        "AI F1": f1_score(df.label != "7-None", df.q_label != "7-None", zero_division=0),
         "category macro F1": f1_score(df.category, df.q_category.fillna(0).astype(int), labels=list(CATEGORIES),
                                       average="macro", zero_division=0),
         "level kappa (quadratic)": cohen_kappa_score(df.level, q_level, labels=LEVELS, weights="quadratic"),

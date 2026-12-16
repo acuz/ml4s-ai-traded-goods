@@ -12,7 +12,7 @@ Two modes:
     predict   fit on all reference codes and label every CN8 code
               -> labels_all_codes.csv, heads.pkl (or, with --code, print the labels of those codes)
 
-Output folder (default src/outputs/script_run/<embeddings folder>_seed<seed>_<reference folder>/),
+Output folder (default outputs/logistic/<embeddings folder>_seed<seed>_<reference folder>/),
 e.g. all-MiniLM-L6-v2_tokdefault_seed0_random_n1000_seed2026__codebook_v3
 
 Usage (from the repository root):
@@ -37,7 +37,7 @@ sys.path.insert(0, str(SCRIPTS))
 from helper import (fit_heads, label_all, load_references, make_folds, out_of_fold,  # noqa: E402
                     score_oof, set_seed)
 
-DEFAULT_OUT_ROOT = REPO / "src" / "outputs" / "script_run"
+DEFAULT_OUT_ROOT = REPO / "outputs" / "logistic"
 
 
 def load_embeddings(folder: Path) -> tuple[np.ndarray, pd.DataFrame, dict]:

@@ -17,7 +17,7 @@ Which passages are used:
 The model is saved to --out (default models/minilm-ai-corpus/, which git ignores) together with
 training_info.json (settings, pair counts, package versions, corpus fingerprint). Load it like any
 Hugging Face model by its folder, e.g.
-    python scripts/embedding.py --model models/minilm-ai-corpus
+    python scripts/embed_codes.py --model models/minilm-ai-corpus
 
 Usage (from the repository root):
     python scripts/finetune_minilm.py                      # full run (about 15,000 pairs)

@@ -1,0 +1,28 @@
+{
+  "model": "BAAI/bge-base-en-v1.5",
+  "embeddings": "outputs/embeddings/bge-base-en-v1.5_tokdefault",
+  "sklearn": "1.9.1",
+  "references_sha256_prefix": {
+    "outputs/labels/random_n1000_seed2026__codebook_v5/labels.csv": "ae5ac7e196ce",
+    "outputs/labels/waugh_oversample_n1000_seed2026__codebook_v5/labels.csv": "3cd7f08fbb85",
+    "outputs/labels/bgebase_v5_ai_oversample_n1000_seed2026__codebook_v5/labels.csv": "cebd790f1fb6",
+    "outputs/labels/ftbge_v6_core_oversample_n1000_seed2026__codebook_v5/labels.csv": "0c4ea69b5e01"
+  },
+  "deduplication": "first valid label in listed order",
+  "conflicting_codes": 9,
+  "development_codes": 3100,
+  "headings": 883,
+  "excluded_holdout": "outputs/samples/holdout_n900_seed2026.csv",
+  "seed": 0,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "C_grid": [
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "bootstrap_draws": 1000,
+  "group": "hs4",
+  "scoring": "unweighted pooled out-of-fold predictions"
+}

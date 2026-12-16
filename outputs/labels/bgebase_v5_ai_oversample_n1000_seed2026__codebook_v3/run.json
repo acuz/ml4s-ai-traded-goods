@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "max_tokens": 8000,
+ "valid_on": "2026-01-01",
+ "codebook": "codebook_v3.md",
+ "codebook_sha256": "2ec35e09f9c5",
+ "labels": [
+  "1-Dedicated",
+  "1-Major",
+  "1-Minor",
+  "2-Dedicated",
+  "2-Major",
+  "2-Minor",
+  "3-Dedicated",
+  "3-Major",
+  "3-Minor",
+  "4-Minor",
+  "5-Minor",
+  "6-Dedicated",
+  "6-Major",
+  "6-Minor",
+  "7-None"
+ ],
+ "sample": "bgebase_v5_ai_oversample_n1000_seed2026.csv",
+ "user_message": "Classify this product.\nCN8 code: <cn8>\nDescription: <description>",
+ "created": "2026-12-10T20:01:58"
+}

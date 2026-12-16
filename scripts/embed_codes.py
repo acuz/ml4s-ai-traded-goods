@@ -1,7 +1,6 @@
 """Step 3a of the pipeline: turn every CN8 code into an embedding vector.
 
-Each code valid on 2026-01-01 (9,793 codes) is written as one text, the same text the earlier
-embedding.py used:
+Each code valid on 2026-01-01 (9,793 codes) is written as one text:
 
     CN8 code: <cn8>
     Description: <description>

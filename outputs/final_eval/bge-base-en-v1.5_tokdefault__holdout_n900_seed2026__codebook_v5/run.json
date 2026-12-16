@@ -1,0 +1,19 @@
+{
+ "embeddings": "outputs/embeddings/bge-base-en-v1.5_tokdefault",
+ "model": "BAAI/bge-base-en-v1.5",
+ "train_labels": [
+  "outputs/labels/random_n1000_seed2026__codebook_v5/labels.csv",
+  "outputs/labels/waugh_oversample_n1000_seed2026__codebook_v5/labels.csv",
+  "outputs/labels/bgebase_v5_ai_oversample_n1000_seed2026__codebook_v5/labels.csv",
+  "outputs/labels/ftbge_v6_core_oversample_n1000_seed2026__codebook_v5/labels.csv"
+ ],
+ "train_codes": 3100,
+ "test_labels": "outputs/labels/holdout_n900_seed2026__codebook_v5/labels.csv",
+ "test_sha256": "eb518d6d6b74",
+ "test_codes": 900,
+ "C": {
+  "category": 100.0,
+  "level": 0.1
+ },
+ "date": "2026-12-11T13:39:24"
+}
