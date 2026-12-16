@@ -436,7 +436,8 @@ command. Python packages are in \texttt{scripts/requirements.txt}; Opus labellin
         (all combinations), Batch API, \texttt{claude-opus-5-5}, medium effort. Codebooks are
         \texttt{scripts/codebook\_v*.md}; labels and raw responses are in \texttt{outputs/labels/}.
   \item \textbf{Embed:} \texttt{finetune\_minilm.py} (fine-tuning, also for BGE with \texttt{-{}-base-model}) and
-        \texttt{embed\_codes.py}. Embeddings are in \texttt{outputs/embeddings/}.
+        \texttt{embed\_codes.py}. Embeddings are in \texttt{outputs/embeddings/}; the fine-tuned model
+        checkpoints are on Google Drive (link in the README).
   \item \textbf{Classify:} \texttt{train\_logistic.py} (cross-validation or labelling all codes),
         \texttt{compare\_samples\_common\_test.py} (Appendix~\ref{app:resample}), \texttt{final\_eval.py} and
         \texttt{pooled\_cv.py} (Section~\ref{sec:final}). Results are in \texttt{outputs/logistic/},

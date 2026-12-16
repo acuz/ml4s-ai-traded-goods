@@ -46,7 +46,7 @@ flowchart LR
 |---|---|---|---|---|
 | 1 Sample | `sample_random.py`, `sample_waugh_oversample.py`, `sample_model_oversample.py` | `data/eurostat/CN.txt`, Waugh's labels, our predictions | `outputs/samples/*.csv` | yes |
 | 2 Label | `label_opus.py` (one run), `run_opus_all.py` (all runs) | a sample + a codebook | `outputs/labels/<sample>__<codebook>/` | yes |
-| 3 Embed | `finetune_minilm.py` (optional), `embed_codes.py` | `CN.txt` (+ AI-hardware corpus for fine-tuning) | `models/`, `outputs/embeddings/` | embeddings yes, models no |
+| 3 Embed | `finetune_minilm.py` (optional), `embed_codes.py` | `CN.txt` (+ AI-hardware corpus for fine-tuning) | `models/`, `outputs/embeddings/` | embeddings yes, models on Google Drive |
 | 4 Classify | `train_logistic.py`, `compare_model.py`, `compare_samples_common_test.py`, `pooled_cv.py` | embeddings + Opus labels | `outputs/logistic/`, `outputs/predictions/`, `outputs/common_test/`, `outputs/pooled_cv/` | yes |
 | 5 Cluster | `cluster_codes.py` | embeddings + Opus labels | `outputs/clusters/<run>/` | yes |
 | 6 Final score | `final_eval.py` | embeddings + all labels + held-out labels | `outputs/final_eval/<run>/` | yes |
@@ -125,8 +125,17 @@ Read `labels.csv` with `keep_default_na=False`, otherwise pandas turns the level
 ### 3. Embed
 
 The embeddings of all four models are in `outputs/embeddings/`, so steps 4 and 5 run without this step.
-The fine-tuned models themselves (`models/`) are not in git: to re-embed with them, run `finetune_minilm.py`
-first (it learns from AI-hardware texts in [ml4s-ai-corpus/](ml4s-ai-corpus/), no labels).
+The fine-tuned models themselves (`models/`) are too large for git. **Download the checkpoints** from
+[Google Drive](https://drive.google.com/drive/folders/1GQDEAY0geAVW9M7XXMg1b0pX3LfBnQzG) (`minilm-ai-corpus.zip`, 80 MB; `bge-ai-corpus.zip`, 377 MB) and unzip them into
+`models/`:
+
+```bash
+mkdir -p models && cd models && unzip ~/Downloads/minilm-ai-corpus.zip && unzip ~/Downloads/bge-ai-corpus.zip && cd ..
+python scripts/embed_codes.py --model models/minilm-ai-corpus      # loads like any sentence-transformers model
+```
+
+Or recreate them with `finetune_minilm.py` (it learns from AI-hardware texts in
+[ml4s-ai-corpus/](ml4s-ai-corpus/), no labels; about 8 and 29 minutes on a laptop):
 
 ```bash
 python scripts/embed_codes.py                                    # all-MiniLM-L6-v2
@@ -236,7 +245,7 @@ data/            input data (Eurostat CN list, Waugh's US labels); see data/READ
 scripts/         the pipeline above and the codebooks used (codebook_v3, v5, v6; v7 proposed)
 outputs/         samples, Opus labels, embeddings, classifier, clustering and final results
 ml4s-ai-corpus/  AI-hardware texts used to fine-tune the embedding models (own README)
-models/          fine-tuned embedding models (not in git, see step 3)
+models/          fine-tuned embedding models (download from Google Drive, see step 3)
 report/          report.pdf and its LaTeX source
 src/outputs/     PCA experiment (appendix C): generate_embedding.py, run_dimensional_reduction.py
 notebooks/       earlier codebook drafts (v0, v1, v4)
