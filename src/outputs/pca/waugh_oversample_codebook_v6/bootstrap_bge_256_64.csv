@@ -1,5 +1,6 @@
-,difference,confidence interval low,confidence interval high
-exact label,-0.015748031496063075,-0.03735004882131399,0.0
-category macro F1,0.0,0.0,0.0
-level kappa (quadratic),-0.10727019463153986,-0.3143402418544674,0.0
-core-AI F1,-0.04761904761904767,-0.155816976127321,0.0
+,difference,confidence interval low,confidence interval high,share of draws B > A,significant
+exact label,-0.015748031496063075,-0.03735004882131399,0.0,0.0,False
+AI F1,0.0,0.0,0.0,0.0,False
+category macro F1,0.0,0.0,0.0,0.0,False
+level kappa (quadratic),-0.10727019463153986,-0.3143402418544674,0.0,0.0,False
+core-AI F1,-0.04761904761904767,-0.155816976127321,0.0,0.0,False
