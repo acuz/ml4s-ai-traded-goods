@@ -1,4 +1,41 @@
+"""
+PCA Dimensionality Reduction Evaluation
 
+Purpose:
+Evaluates the effect of PCA dimensionality reduction on the
+performance of MiniLM and BGE embeddings by comparing the
+original embeddings with different numbers of retained components.
+
+The script:
+    - Aligns embeddings with labelled CN8 codes and creates HS4-grouped CV folds.
+    - Calculates PCA explained variance.
+    - Evaluates each dimensionality using cross-validation.
+    - Compares PCA configurations against their original baselines
+        using paired bootstrap tests.
+
+Output:
+Creates an output directory containing:
+- pca_minilm_256.csv, pca_bge_256.csv and pca_bge_512.csv:
+  Evaluation metrics for each PCA configuration.
+- bootstrap_*.csv: Paired bootstrap comparison results,
+  including performance differences and confidence intervals.
+- pca_comparison.csv: Combined evaluation results across models.
+
+Results are also printed directly in the terminal.
+
+Usage (from the repository root):
+    To specify PCA components, cross-validation folds and bootstrap
+    resamples:
+
+    python scripts/run_dimensional_reduction.py      --labels outputs/labels/waugh_oversample_n1000_seed2026__codebook_v5/labels.csv --codes src/outputs/embeddings/waugh_oversample_codebook_v5/embedding_codes.csv \
+    --minilm src/outputs/embeddings/waugh_oversample_codebook_v5/minilm_256.npy \
+    --bge256 src/outputs/embeddings/waugh_oversample_codebook_v5/bge_256.npy --bge512 src/outputs/embeddings/waugh_oversample_codebook_v5/bge_512.npy \
+    --dimensions 128 64 32 16 \
+    --folds 5 \
+    --seed 0 \
+    --bootstrap 300 \
+    --output src/outputs/pca/waugh_oversample_codebook_v5
+"""
 import argparse
 import numpy as np
 import pandas as pd
@@ -7,9 +44,9 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from dimensionality_reduction import (
     evaluate_dimensionality,
-    paired_diff,
     explained_variance,
 )
+from helper import paired_diff
 
 
 def parse_args():

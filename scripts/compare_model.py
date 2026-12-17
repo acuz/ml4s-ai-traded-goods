@@ -1,20 +1,9 @@
-import argparse
-import pandas as pd
-from pathlib import Path
-from helper import paired_diff
 """
- Paired Bootstrap Comparison of Two Embedding Models
+Paired Bootstrap Comparison of Two Embedding Models
 
 Compares the performance of two embedding models to determine
 whether the observed differences are statistically significant
 or could be due to sampling variability.
-
-Usage:  python scripts/compare_model.py outputs/logistic/bge-ai-corpus_tokdefault_seed0_random_n1000_seed2026__codebook_v3/oof_predictions.csv
-          outputs/logistic/all-MiniLM-L6-v2_tokdefault_seed0_random_n1000_seed2026__codebook_v3/oof_predictions.csv 
-
-    To specify the number of bootstrap resamples (default: 1000):
-        python cscripts/ompare_model.py ../outputs/logistic/bge-ai-corpus_tokdefault_seed0_random_n1000_seed2026__codebook_v3/oof_predictions.csv
-          ../outputs/logistic/all-MiniLM-L6-v2_tokdefault_seed0_random_n1000_seed2026__codebook_v3/oof_predictions.csv --n 10000
 
 This script:
 - Compares two models using a paired bootstrap test.
@@ -30,7 +19,20 @@ Differences are calculated as Model B - Model A.
 A positive difference advantage Model B; a negative difference
 advantage Model A. A confidence interval excluding zero indicates
 a statistically significant difference.
+
+Usage (from the repository root):  
+    python scripts/compare_model.py outputs/logistic/bge-ai-corpus_tokdefault_seed0_random_n1000_seed2026__codebook_v3/oof_predictions.csv outputs/logistic/all-MiniLM-L6-v2_tokdefault_seed0_random_n1000_seed2026__codebook_v3/oof_predictions.csv 
+
+    To specify the number of bootstrap resamples (default: 1000):
+        python scripts/compare_model.py outputs/logistic/bge-ai-corpus_tokdefault_seed0_random_n1000_seed2026__codebook_v3/oof_predictions.csv outputs/logistic/all-MiniLM-L6-v2_tokdefault_seed0_random_n1000_seed2026__codebook_v3/oof_predictions.csv --n 10
+
 """
+
+import argparse
+import pandas as pd
+from pathlib import Path
+from helper import paired_diff
+
 p = argparse.ArgumentParser()
 p.add_argument("a", type=Path, help="oof_predictions.csv of the baseline model (e.g. MiniLM)")
 p.add_argument("b", type=Path, help="oof_predictions.csv of the model to test (e.g. bge-base)")

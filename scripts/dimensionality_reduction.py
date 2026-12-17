@@ -6,11 +6,34 @@ from helper import score
 from helper import head_probs
 from helper import combine
 from helper import fit_heads
-from helper import SEED
-from helper import N_BOOT
 
+"""
+Evaluation of PCA Dimensionality Reduction
 
-#Evaluate PCA dimensionality reduction using out-of-fold predictions.
+Purpose:
+Evaluates the effect of reducing embedding dimensionality
+using PCA (Principal Component Analysis).
+
+The function:
+    - Evaluates the original embeddings and different PCA components.
+    - Applies PCA within each training fold to avoid data leakage.
+    - Generates OOF predictions and calculates evaluation metrics.
+    - Records the selected regularisation parameters (C).
+
+Parameters:
+X : Original embedding matrix.
+ref : Reference dataset containing labels and CV folds.
+dimensions: PCA dimensions to evaluate (default: 256, 128,
+            64, 32, 16).
+n_folds : Number of cross-validation folds (default: 5).
+seed: Random seed for PCA.
+
+Output:
+Returns three objects:
+- evaluations: OOF predictions for each dimensionality.
+- results: Evaluation metrics for each dimensionality.
+- chosen_C: Selected regularisation parameters for each fold.
+"""
 def evaluate_dimensionality(X,ref, dimensions=None,n_folds=5, seed=0 ):
     initial_dim = X.shape[1]
 
@@ -63,25 +86,31 @@ def evaluate_dimensionality(X,ref, dimensions=None,n_folds=5, seed=0 ):
     results.index.name = "components"
     return evaluations, results, chosen_C
 
+"""
+PCA Explained Variance Analysis
 
-def paired_diff(ev_a, ev_b, n=N_BOOT, seed=SEED):
-    # Same HS4 headings drawn for both methods, so the  difference is paired.
-    rng = np.random.default_rng(seed)
-    ga = {h: g for h, g in ev_a.groupby("hs4")}
-    gb = {h: g for h, g in ev_b.groupby("hs4")}
-    heads = list(ga)
-    diffs = [] 
-    for i in range(n):
-        pick = rng.choice(heads, size=len(heads), replace=True, )
-        sa = score(pd.concat([ga[h] for h in pick]))
-        sb = score(pd.concat([gb[h] for h in pick]))
-        diffs.append({k: sb[k] - sa[k] for k in sa})
-    d = pd.DataFrame(diffs)
-    point = pd.Series({k: v -score(ev_a)[k] for k, v in score(ev_b).items()})
-    return pd.DataFrame({"difference": point, "confidence interval low": d.quantile(0.025), "confidence interval high": d.quantile(0.975)})
+Purpose:
+Measures how much of the original embedding information
+is retained when reducing dimensionality using PCA.
 
+The function:
+    - Fits PCA on the embedding matrix.
+    - Calculates the explained variance ratio of each component.
+    - Computes cumulative explained variance.
+    - Reports the cumulative variance retained at each
+       requested dimensionality.
 
+Parameters:
+X : Original embedding matrix.
+dimensions: PCA dimensions to evaluate.
+seed : Random seed for PCA.
 
+Output:
+Returns a DataFrame containing:
+- components: Number of retained principal components
+- explained_variance: Cumulative explained variance
+   retained at each dimensionality.
+"""
 def explained_variance(X, dimensions=None, seed=42):
     max_components = min(X.shape)
 

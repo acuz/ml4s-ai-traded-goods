@@ -1,4 +1,36 @@
+"""
+Embedding Generation: MiniLM and BGE
 
+Purpose:
+Generates sentence embeddings for CN8 product descriptions using
+MiniLM and BGE models, with different token limits for comparison.
+
+The script:
+    - Builds input texts from CN8 codes and product descriptions.
+    - Reports token length statistics and potential truncation.
+    - Generates embeddings using MiniLM (256 tokens) and BGE
+    (256 and 512 tokens).
+    - Optionally normalizes embeddings to unit length.
+
+Output:
+Creates an output directory containing:
+- embedding_codes.csv: CN8 codes corresponding to the embeddings.
+- minilm_256.npy: MiniLM embeddings.
+- bge_256.npy: BGE embeddings with a 256-token limit.
+- bge_512.npy: BGE embeddings with a 512-token limit.
+
+Token statistics and embedding generation progress are also
+displayed directly in the terminal.
+
+Usage (from the repository root):
+    To specify the output directory, description column and batch size:
+
+    python scripts/generate_embedding.py \
+        --labels outputs/labels/waugh_oversample_n1000_seed2026__codebook_v5/labels.csv \
+        --output src/outputs/embeddings/waugh_oversample_codebook_v5 \
+        --description-column description \
+        --batch-size 32         --seed 42
+"""
 import argparse
 from pathlib import Path
 
