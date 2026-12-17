@@ -51,7 +51,11 @@ and Dedicated together form \emph{core AI}. Our contributions are:
   \item a clustering step that proposes AI codes the samples missed.
 \end{itemize}
 
-\textbf{Related work.} LLMs can match or beat crowd workers on text annotation~\cite{gilardi2023}, but using their labels as if they
+\textbf{Related work.} Our design follows Waugh~\cite{waugh2026}, who had an LLM (Claude) rate every US
+10-digit code by its relevance to AI data centres (High, Medium, Low) and give it a category and a short reason.
+We adopt this idea of LLM labelling from written instructions, with a category and a level for each code, and
+extend it to EU codes, to several codebooks and to classifiers that can be checked against held-out labels; his
+ratings also guide our oversampling. LLMs can match or beat crowd workers on text annotation~\cite{gilardi2023}, but using their labels as if they
 were true biases later analysis, even at high accuracy~\cite{egami2023}. We
 therefore test how stable the labels are and report all scores as agreement with the LLM, not as ground truth.
 
@@ -98,9 +102,12 @@ well. We kept it because it is unbiased, and added an oversampled sample with th
 (HS6) groups that Waugh~\cite{waugh2026} rated High for US codes, 30\% from the other codes of chapters 84, 85
 and 90, where AI goods that Waugh missed would be, and 30\% from the rest. This sample holds 127 to 212 AI codes
 and 19 core-AI codes. Every code carries a weight (codes in its stratum divided by codes drawn), so totals can
-still be estimated for all 9,793 codes. Waugh's ratings are never used as labels. Two further samples of 1,000
-drawn from our own classifiers' predictions (Appendix~\ref{app:resample}) and a held-out test sample of 900
-(Section~\ref{sec:final}) complete the 4,000 labelled codes.
+still be estimated for all 9,793 codes. Waugh's ratings are never used as labels. Third, two model-informed
+samples of 1,000 codes are built from the results of the embedding and fine-tuning experiments: with the selected
+codebook and best-performing model, the 40\% stratum comes from the codes our classifier identifies as
+potentially AI-related instead of Waugh's ratings (Appendix~\ref{app:resample}). They let us investigate the
+codes flagged by our own classification approach. A held-out test sample of 900 (Section~\ref{sec:final})
+completes the 4,000 labelled codes.
 
 \subsection{Reference labels and codebooks}
 Claude Opus~\cite{claude} (\texttt{claude-opus-5-5}, medium effort) labelled every sampled code under each codebook from its CN8
