@@ -112,7 +112,9 @@ completes the 4,000 labelled codes.
 \subsection{Reference labels and codebooks}
 Claude Opus~\cite{claude} (\texttt{claude-opus-5-5}, medium effort) labelled every sampled code under each codebook from its CN8
 code and description, answering in a fixed JSON format with a label and a reason. All 12,900 batch requests
-returned valid labels. The categories are semiconductors and compute (1), chip manufacturing (2), networking (3),
+returned valid labels. An earlier trial with Qwen3-4B, a small open-weight model run locally, labelled
+500 codes no better than a simple classifier trained on Opus labels, so Opus is our only labeller
+(Appendix~\ref{app:failed}). The categories are semiconductors and compute (1), chip manufacturing (2), networking (3),
 data-centre infrastructure (4), critical raw materials (5), AI-embedded products (6)
 and Not AI-related (7).
 
@@ -350,6 +352,12 @@ Drawing more samples from our own predictions did not find many more (Appendix~\
 Third, AI-embedded products (category 6) are too rare to learn; the next labelling run should
 oversample their headings (computers 8471, phones 8517, industrial robots 8479, unmanned aircraft 8806).
 
+Two further points qualify these results. No expert checked the labels, so a small set of codes reviewed by a
+trade or hardware specialist is needed before agreement can be read as accuracy. Many CN8 descriptions are also
+generic (for example, parts of the machines of heading 8471), so one code can mix AI and non-AI trade, and no
+classifier that reads only the description can separate them. Finally, sampling from our own predictions did not
+beat Waugh's ratings (Appendix~\ref{app:resample}): an expert-style prior remains the best way to find rare AI codes.
+
 \section{Summary}
 We labelled EU product codes as AI-related with an LLM and extended the labels with embeddings and logistic
 regression. Codebook v5 keeps more examples to learn from, v6 gives a cleaner list, and the 19 core-AI codes do not depend on
@@ -572,7 +580,7 @@ samples hold more borderline codes. Their labels still serve as training data fo
 for 735 of them under v3 (98.4\%), 738 under v5 (98.8\%) and 737 under v6 (98.7\%). No code moves in or out of core
 AI under v3 or v5; under v6 three codes do (37079090, 84735020, 85423990).
 
-\section{What did not work}
+\section{What did not work}\label{app:failed}
 \textbf{A local LLM as labeller.} Before using Opus we labelled a first reference set of 500 codes with
 Qwen3-4B-Instruct, an open-weight model run on a laptop, under an early codebook (v1). Against Opus it reached a
 category macro F1 of 0.56 and a core-AI F1 of 0.52, no clear difference from MiniLM with logistic regression
